@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRUIT PAPER — Issue Nº1 · Sour Freeze-Dried Fruit — REFRESH'D</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   FRUIT PAPER — Issue Nº1 — REFRESH'D editorial mockup
+   ============================================================ */
+@font-face{font-family:'Inter';src:url('./assets/inter_n4.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Inter';src:url('./assets/inter_n5.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:'Inter';src:url('./assets/inter_n7.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+
+:root{
+  --paper:#FAF1DF;
+  --paper-deep:#F4E8CE;
+  --sage:#EEF1EA;
+  --ink:#00358E;
+  --ink-hover:#003FA8;
+  --punch:#E40046;
+  --aqua:#59CBE8;
+  --charcoal:#1B1812;
+  --accent:#E40046;
+  --line:rgba(0,53,142,.32);
+  --line-soft:rgba(0,53,142,.15);
+  --frame-inset:clamp(8px,1.4vw,18px);
+  --ease-out:cubic-bezier(.19,1,.22,1);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;overflow-x:clip;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-weight:400;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;}
+a{color:var(--ink);}
+a:hover{color:var(--ink-hover);}
+:focus-visible{outline:2px solid var(--punch);outline-offset:3px;border-radius:2px;}
+::selection{background:var(--accent);color:var(--paper);}
+
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.skip-link{position:fixed;top:-100px;left:50%;transform:translateX(-50%);z-index:200;background:var(--ink);color:var(--paper);padding:10px 22px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:top .2s;}
+.skip-link:focus{top:calc(var(--frame-inset) + 10px);color:var(--paper);}
+
+/* ---------- print-page frame + running heads ---------- */
+.page-frame{position:fixed;inset:var(--frame-inset);border:1px solid var(--line);pointer-events:none;z-index:60;}
+.run{position:absolute;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;background:var(--paper);padding:2px 10px;white-space:nowrap;color:var(--ink);}
+.run-tl{top:0;left:clamp(12px,4vw,48px);transform:translateY(-50%);}
+.run-tr{top:0;right:clamp(12px,4vw,48px);transform:translateY(-50%);pointer-events:auto;}
+.run-bl{bottom:0;left:clamp(12px,4vw,48px);transform:translateY(50%);}
+.run-br{bottom:0;right:clamp(12px,4vw,48px);transform:translateY(50%);pointer-events:auto;}
+.run button,.run a{font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:none;font-weight:700;}
+.run button:hover,.run a:hover{color:var(--punch);}
+#cartBtn strong{color:var(--punch);}
+@media (max-width:640px){
+  .run{font-size:8px;letter-spacing:.12em;padding:2px 6px;}
+  .run-bl{display:none;}
+}
+
+/* ---------- layout primitives ---------- */
+.wrap{max-width:1400px;margin-inline:auto;padding-inline:clamp(22px,5.5vw,80px);}
+.hairline{border:0;border-top:1px solid var(--line);margin:0;}
+.hairline-soft{border:0;border-top:1px solid var(--line-soft);margin:0;}
+.smallcaps{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);}
+.idxnum{font-weight:400;color:var(--accent);margin-right:.6em;font-variant-numeric:tabular-nums;}
+
+/* outline display text */
+.outl{color:transparent;-webkit-text-stroke:1.5px var(--ink);}
+.outl-accent{color:transparent;-webkit-text-stroke:1.5px var(--accent);}
+@supports not ((-webkit-text-stroke:1px #000)){.outl{color:var(--ink);}.outl-accent{color:var(--accent);}}
+
+/* ---------- reveal system (JS-gated; visible without JS) ---------- */
+.js [data-reveal] .rl{display:block;overflow:hidden;padding-block:.04em;}
+.js [data-reveal] .rl>span{display:block;transform:translateY(115%);transition:transform 1s var(--ease-out);transition-delay:calc(var(--i,0)*90ms);}
+.js [data-reveal].in-view .rl>span{transform:none;}
+.js [data-fade]{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);transition-delay:calc(var(--i,0)*110ms);}
+.js [data-fade].in-view,.js .in-view [data-fade]{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  .js [data-reveal] .rl>span{transform:none!important;transition:none!important;}
+  .js [data-fade]{opacity:1!important;transform:none!important;transition:none!important;}
+}
+
+/* ---------- parallax frames ---------- */
+.plx-frame{overflow:hidden;position:relative;background:var(--sage);}
+.plx-frame img{width:100%;height:112%;object-fit:cover;will-change:transform;}
+@media (prefers-reduced-motion:reduce){.plx-frame img{height:100%;transform:none!important;}}
+
+/* ---------- figure captions ---------- */
+.figcap{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;line-height:1.7;}
+.figcap b{font-weight:700;color:var(--accent);}
+
+/* ============================================================
+   COVER
+   ============================================================ */
+.cover{position:relative;padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(48px,6vw,96px);}
+.cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(0,53,142,.05) 35px 36px);pointer-events:none;}
+.cover>*{position:relative;}
+.masthead{margin:0;font-weight:700;letter-spacing:-.045em;line-height:.86;font-size:clamp(3.4rem,13.5vw,12.5rem);text-transform:uppercase;}
+.masthead .outl{letter-spacing:-.03em;}
+.issue-rule{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-top:clamp(18px,2.5vw,30px);padding:10px 0;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;}
+.issue-rule span i{font-style:normal;color:var(--punch);}
+.cover-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,84px);margin-top:clamp(40px,6vw,88px);align-items:start;}
+.cover-headline{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:-.035em;line-height:.92;font-size:clamp(2.8rem,7.5vw,7rem);}
+.cover-headline .accent{color:var(--accent);}
+.cover-lede{max-width:52ch;font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.75;margin:clamp(20px,2.6vw,36px) 0 0;}
+.cover-lede::first-letter{float:left;font-size:4.6em;line-height:.78;font-weight:700;color:var(--accent);padding:.06em .12em 0 0;}
+.toc{margin:clamp(30px,4vw,56px) 0 0;padding:0;list-style:none;border-top:2px solid var(--ink);}
+.toc li{border-bottom:1px solid var(--line-soft);}
+.toc a{display:flex;align-items:baseline;gap:16px;padding:13px 4px;text-decoration:none;font-weight:700;font-size:clamp(.95rem,1.4vw,1.15rem);letter-spacing:.06em;text-transform:uppercase;}
+.toc a:hover .toc-t{color:var(--punch);}
+.toc-n{font-weight:400;color:var(--accent);font-variant-numeric:tabular-nums;}
+.toc-dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:24px;}
+.toc-p{font-weight:400;font-size:.8em;letter-spacing:.2em;}
+.cover-fig{position:relative;}
+.cover-fig .plx-frame{aspect-ratio:4/5;border:1px solid var(--line);padding:clamp(14px,2vw,26px);background:var(--sage);}
+.cover-fig .plx-frame img{object-fit:contain;background:var(--sage);}
+.cover-fig .figcap{margin-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.barcode{margin-top:22px;display:flex;align-items:center;gap:14px;}
+.barcode .bars{width:120px;height:38px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px);}
+.barcode span{font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;}
+@media (max-width:860px){
+  .cover-grid{grid-template-columns:minmax(0,1fr);}
+  .cover-fig{max-width:440px;}
+}
+
+/* ============================================================
+   CHAPTER HEADS
+   ============================================================ */
+.chapter{padding-top:clamp(56px,8vw,120px);}
+.chap-head{position:relative;border-top:2px solid var(--ink);padding-top:clamp(10px,1.4vw,18px);display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);gap:clamp(14px,3vw,40px);align-items:baseline;}
+.chap-no{font-weight:700;font-size:clamp(3.4rem,10vw,9rem);line-height:.85;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--accent);}
+@supports not ((-webkit-text-stroke:1px #000)){.chap-no{color:var(--accent);}}
+.chap-title{margin:0;font-weight:700;font-size:clamp(1.9rem,5.4vw,4.6rem);letter-spacing:-.02em;line-height:.95;text-transform:uppercase;}
+.chap-meta{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;text-align:right;}
+@media (max-width:640px){.chap-head{grid-template-columns:minmax(0,auto) minmax(0,1fr);}.chap-meta{grid-column:1/-1;text-align:left;}}
+
+/* ============================================================
+   CH 01 — THE FRUIT
+   ============================================================ */
+.fruit-lede-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);margin-top:clamp(36px,5vw,72px);}
+.fruit-headline{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;font-size:clamp(2.4rem,6.2vw,5.6rem);}
+.fruit-copy p{max-width:56ch;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.8;margin:0 0 1.4em;}
+.fruit-copy p:first-of-type::first-letter{float:left;font-size:4.8em;line-height:.78;font-weight:700;color:var(--accent);padding:.05em .14em 0 0;}
+.spec-list{margin:2.2em 0 0;padding:0;list-style:none;border-top:1px solid var(--line);max-width:420px;}
+.spec-list li{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line-soft);padding:9px 2px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;}
+.spec-list li span:last-child{color:var(--accent);}
+
+.fig-split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(22px,4vw,64px);margin-top:clamp(56px,8vw,110px);align-items:start;}
+.fig-split.rev{grid-template-columns:minmax(0,8fr) minmax(0,4fr);}
+.fig-split .sticky-cap{position:sticky;top:clamp(70px,10vh,120px);}
+.sticky-cap .figcap{border-top:2px solid var(--ink);padding-top:12px;max-width:300px;}
+.sticky-cap .figcap em{display:block;font-style:normal;font-weight:400;letter-spacing:.02em;text-transform:none;font-size:13px;margin-top:10px;line-height:1.6;color:var(--ink);}
+.fig-split .plx-frame{border:1px solid var(--line);}
+.fig-tall{aspect-ratio:4/3;}
+.fig-offset{width:min(88%,760px);margin-left:auto;aspect-ratio:4/3;}
+.fig-split.rev .sticky-cap{order:2;}
+.fig-split.rev .figwrap{order:1;}
+@media (max-width:760px){
+  .fruit-lede-grid,.fig-split,.fig-split.rev{grid-template-columns:minmax(0,1fr);}
+  .fig-split .sticky-cap{position:static;}
+  .fig-split.rev .sticky-cap{order:1;}
+  .fig-split.rev .figwrap{order:2;}
+  .fig-offset{width:100%;}
+}
+
+.pullquote{position:relative;margin:clamp(64px,9vw,130px) auto 0;max-width:1000px;text-align:center;padding-inline:clamp(20px,4vw,40px);}
+.pullquote .qmark{position:absolute;top:-.35em;left:50%;transform:translateX(-50%);font-size:clamp(6rem,16vw,13rem);font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--accent);opacity:.5;pointer-events:none;}
+@supports not ((-webkit-text-stroke:1px #000)){.pullquote .qmark{color:var(--accent);opacity:.18;}}
+.pullquote blockquote{margin:0;font-weight:700;font-size:clamp(1.9rem,5vw,4.2rem);line-height:1.06;letter-spacing:-.02em;text-transform:uppercase;position:relative;}
+.pullquote blockquote .outl-accent{-webkit-text-stroke-width:1.5px;}
+.pullquote figcaption{margin-top:18px;font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);}
+
+/* ============================================================
+   CONTACT SHEET
+   ============================================================ */
+.sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:12px;margin-top:clamp(56px,8vw,110px);}
+.sheet-head h3{margin:0;font-size:clamp(1.1rem,2.4vw,1.6rem);font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.sheet-hint{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);}
+.contact-sheet{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(18px,2.5vw,32px) 4px clamp(22px,3vw,36px);cursor:grab;-webkit-overflow-scrolling:touch;scrollbar-color:var(--ink) var(--paper-deep);}
+.contact-sheet:active{cursor:grabbing;}
+.frame-card{scroll-snap-align:center;flex:0 0 auto;width:clamp(230px,58vw,400px);}
+.frame-film{background:var(--charcoal);padding:20px 10px;position:relative;}
+.frame-film::before,.frame-film::after{content:"";position:absolute;left:0;right:0;height:12px;background-image:repeating-linear-gradient(90deg,transparent 0 8px,var(--paper) 8px 16px,transparent 16px 26px);opacity:.85;}
+.frame-film::before{top:4px;}
+.frame-film::after{bottom:4px;}
+.frame-film button{display:block;width:100%;}
+.frame-film img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+.frame-meta{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;}
+.frame-meta .fno{color:var(--accent);}
+
+/* ============================================================
+   CH 02 — THE CRUNCH (infographic)
+   ============================================================ */
+.crunch{position:relative;}
+.big60{position:absolute;right:clamp(-30px,-2vw,0px);top:clamp(20px,4vw,60px);font-weight:700;font-size:clamp(9rem,26vw,24rem);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--line-soft);pointer-events:none;user-select:none;z-index:0;}
+@supports not ((-webkit-text-stroke:1px #000)){.big60{color:var(--line-soft);}}
+.crunch-headline{position:relative;margin:clamp(36px,5vw,70px) 0 0;font-weight:700;text-transform:uppercase;letter-spacing:-.03em;line-height:.94;font-size:clamp(2.4rem,6.4vw,5.8rem);z-index:1;}
+.crunch-intro{position:relative;max-width:58ch;margin:clamp(18px,2.4vw,30px) 0 0;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.8;z-index:1;}
+.audit{position:relative;margin-top:clamp(40px,5.5vw,80px);border-top:2px solid var(--ink);z-index:1;}
+.audit-row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,170px) minmax(0,1fr);gap:clamp(14px,3vw,44px);align-items:center;border-bottom:1px solid var(--line);padding:clamp(16px,2.4vw,28px) 2px;}
+.audit-name{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.5;}
+.audit-name small{display:block;font-size:9px;font-weight:500;letter-spacing:.18em;color:rgba(0,53,142,.78);margin-top:4px;}
+.audit-num{font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(2.4rem,5.5vw,4.6rem);line-height:1;letter-spacing:-.03em;}
+.audit-row.us .audit-num{color:var(--accent);}
+.audit-num sub{font-size:.28em;font-weight:700;letter-spacing:.2em;vertical-align:baseline;margin-left:6px;}
+.audit-barwrap{position:relative;height:12px;border:1px solid var(--line);background:transparent;min-width:0;}
+.audit-bar{position:absolute;inset:2px auto 2px 2px;width:0%;background:rgba(0,53,142,.35);transition:width 1.4s var(--ease-out);}
+.audit-row.us .audit-bar{background:var(--accent);}
+.js .in-view .audit-bar{width:var(--w);}
+html:not(.js) .audit-bar{width:var(--w);}
+@media (prefers-reduced-motion:reduce){.audit-bar{transition:none;width:var(--w)!important;}}
+.audit-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:14px;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,53,142,.75);}
+@media (max-width:720px){
+  .audit-row{grid-template-columns:minmax(0,1fr) minmax(0,auto);}
+  .audit-barwrap{grid-column:1/-1;}
+}
+
+/* ============================================================
+   CH 03 — THE VERDICT
+   ============================================================ */
+.verdict-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,5.5vw,80px);border-top:2px solid var(--ink);border-left:1px solid var(--line);}
+.review{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(18px,2.4vw,30px) clamp(14px,1.8vw,24px) clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px;min-width:0;}
+.review .rev-brand{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;}
+.review .rev-brand .no{color:var(--accent);}
+.review h4{margin:0;font-weight:700;font-size:clamp(1.15rem,1.9vw,1.6rem);line-height:1.15;letter-spacing:-.01em;text-transform:uppercase;min-height:2.3em;}
+.review dl{margin:auto 0 0;display:grid;gap:8px;}
+.review dt{font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(0,53,142,.75);}
+.review dd{margin:0 0 6px;font-size:12.5px;font-weight:500;line-height:1.5;}
+.review.us{background:var(--ink);color:var(--paper);}
+.review.us .rev-brand .no,.review.us h4 em{color:var(--aqua);font-style:normal;}
+.review.us dt{color:rgba(250,241,223,.78);}
+.review.us .stampline{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);}
+@media (max-width:1020px){.verdict-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.verdict-grid{grid-template-columns:minmax(0,1fr);}.review h4{min-height:0;}}
+
+/* ============================================================
+   APPENDIX A — THE INDEX (flavor picker)
+   ============================================================ */
+.index-sec{position:relative;margin-top:clamp(64px,9vw,130px);min-height:min(100svh,880px);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(64px,9vw,120px);}
+.index-back{position:absolute;inset:0;overflow:hidden;}
+.index-back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;}
+.index-back img.on{opacity:1;}
+.index-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,241,223,.92),rgba(250,241,223,.84) 50%,rgba(250,241,223,.94));}
+@media (prefers-reduced-motion:reduce){.index-back img{transition:none;}}
+.index-inner{position:relative;z-index:1;}
+.index-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:12px;}
+.index-head h3{margin:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(1.1rem,2.4vw,1.6rem);}
+.index-list{margin:clamp(26px,4vw,48px) 0 0;display:flex;flex-direction:column;}
+.idx{display:flex;align-items:baseline;gap:clamp(10px,2vw,26px);width:100%;text-align:left;border-bottom:1px solid var(--line);padding:clamp(10px,1.6vw,18px) 2px;transition:padding-left .35s var(--ease-out);}
+.idx:hover{padding-left:clamp(8px,1.4vw,20px);}
+.idx-no{font-size:11px;font-weight:500;letter-spacing:.2em;font-variant-numeric:tabular-nums;flex:0 0 auto;}
+.idx-name{font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-height:1;font-size:clamp(1.7rem,5.6vw,4.4rem);color:transparent;-webkit-text-stroke:1.3px var(--ink);transition:color .25s ease;min-width:0;}
+@supports not ((-webkit-text-stroke:1px #000)){.idx-name{color:var(--ink);opacity:.55;}}
+.idx:hover .idx-name{color:var(--fa,var(--ink));-webkit-text-stroke-color:var(--fa,var(--ink));}
+.idx[aria-checked="true"] .idx-name{color:var(--fa,var(--accent));-webkit-text-stroke-color:var(--fa,var(--accent));}
+@supports not ((-webkit-text-stroke:1px #000)){.idx[aria-checked="true"] .idx-name,.idx:hover .idx-name{opacity:1;}}
+.idx-dash{flex:1;display:flex;align-items:center;min-width:20px;}
+.idx-dash::after{content:"";display:block;width:0;height:2px;background:var(--fa,var(--accent));transition:width .5s var(--ease-out);}
+.idx[aria-checked="true"] .idx-dash::after{width:100%;}
+.idx-page{font-size:11px;font-weight:700;letter-spacing:.22em;flex:0 0 auto;opacity:.72;}
+.idx[aria-checked="true"] .idx-page{opacity:1;color:var(--fa,var(--accent));}
+.idx-sel{font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--fa,var(--accent));flex:0 0 auto;opacity:0;}
+.idx[aria-checked="true"] .idx-sel{opacity:1;}
+@media (max-width:640px){
+  .idx-sel{display:none;}
+  .idx-name{font-size:clamp(1.25rem,6vw,4.4rem);}
+}
+@media (prefers-reduced-motion:reduce){.idx,.idx-dash::after{transition:none;}}
+
+/* ============================================================
+   CH 04 — STOCK UP (order form)
+   ============================================================ */
+.stock-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);margin-top:clamp(40px,5.5vw,80px);align-items:start;}
+.stock-copy .fruit-headline{font-size:clamp(2rem,4.6vw,4rem);}
+.stock-copy p{max-width:44ch;line-height:1.8;font-size:clamp(.98rem,1.25vw,1.1rem);}
+.badge-list{margin:1.8em 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px;}
+.badge-list li{border:1px solid var(--ink);padding:7px 14px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border-radius:100px;}
+
+.order-form{position:relative;border:1.5px solid var(--ink);background:#fff;}
+.of-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--ink);color:var(--paper);padding:12px clamp(16px,2.4vw,28px);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;}
+.of-body{padding:clamp(18px,3vw,34px) clamp(16px,2.6vw,32px) clamp(22px,3vw,36px);}
+.of-row-label{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(0,53,142,.78);margin:0 0 10px;}
+.of-product{display:flex;gap:16px;align-items:center;}
+.of-thumb{width:76px;height:76px;flex:0 0 auto;background:var(--sage);border:1px solid var(--line-soft);display:grid;place-items:center;padding:6px;}
+.of-thumb img{max-height:100%;object-fit:contain;}
+.of-title{margin:0;font-weight:700;font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:-.01em;text-transform:uppercase;line-height:1.05;}
+.of-sub{margin:6px 0 0;font-size:12px;letter-spacing:.04em;}
+.of-hr{border:0;border-top:1px dashed var(--line);margin:clamp(16px,2.4vw,26px) 0;}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;}
+.swatch{width:56px;height:56px;border:1px solid var(--line);background:var(--sage);display:grid;place-items:center;padding:5px;transition:border-color .2s,transform .2s;}
+.swatch img{max-height:100%;object-fit:contain;}
+.swatch:hover{transform:translateY(-2px);}
+.swatch[aria-checked="true"]{border:2px solid var(--accent);}
+@media (prefers-reduced-motion:reduce){.swatch{transition:none;}.swatch:hover{transform:none;}}
+.plan{display:grid;gap:10px;}
+.plan-opt{position:relative;display:block;border:1px solid var(--line);padding:14px 16px;cursor:pointer;background:#fff;}
+.plan-opt:has(input:checked){border:2px solid var(--accent);padding:13px 15px;}
+.plan-opt input{position:absolute;opacity:0;pointer-events:none;}
+.plan-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;}
+.plan-name{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;}
+.plan-name::before{content:"";width:14px;height:14px;border:1.5px solid var(--ink);border-radius:50%;flex:0 0 auto;display:inline-block;}
+.plan-opt:has(input:checked) .plan-name::before{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 4.5px,transparent 5px);}
+.plan-name .save{color:var(--accent);}
+.plan-price{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px;}
+.plan-price s{font-weight:400;opacity:.55;margin-right:8px;}
+.plan-meta{margin:6px 0 0 24px;font-size:11px;letter-spacing:.06em;color:rgba(0,53,142,.8);}
+.plan-opt:focus-within{outline:2px solid var(--punch);outline-offset:3px;}
+.qty-total{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;}
+.stepper{display:inline-flex;border:1px solid var(--ink);}
+.stepper button{width:44px;height:44px;font-weight:700;font-size:18px;display:grid;place-items:center;}
+.stepper button:hover{background:var(--paper);}
+.stepper input{width:56px;height:44px;border:0;border-inline:1px solid var(--line);text-align:center;font:inherit;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);background:#fff;}
+.stepper input:focus-visible{outline:2px solid var(--punch);outline-offset:-2px;}
+.total-line{text-align:right;}
+.total-line .t-lab{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(0,53,142,.78);}
+.total-line .t-val{font-weight:700;font-size:clamp(1.6rem,3vw,2.2rem);font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.total-line .t-per{font-size:11px;letter-spacing:.08em;}
+.atc{width:100%;margin-top:clamp(16px,2.4vw,24px);background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;padding:20px 18px;transition:background .2s,transform .15s;font-variant-numeric:tabular-nums;}
+.atc:hover{background:var(--ink-hover);}
+.atc:active{transform:scale(.985);}
+.atc.ok{background:var(--accent);}
+@media (prefers-reduced-motion:reduce){.atc{transition:none;}.atc:active{transform:none;}}
+.of-trust{margin:14px 0 0;text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;}
+.stamp{position:absolute;top:-34px;right:clamp(8px,3vw,26px);width:112px;height:112px;border:2px solid var(--punch);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--punch);transform:rotate(-11deg);background:rgba(255,255,255,.75);z-index:2;}
+.stamp::before{content:"";position:absolute;inset:5px;border:1px dashed var(--punch);border-radius:50%;}
+.stamp span{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.5;padding:10px;}
+.accordions{margin-top:clamp(18px,2.6vw,28px);border-top:1px solid var(--line);}
+.acc{border-bottom:1px solid var(--line);}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 2px;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;}
+.acc summary::-webkit-details-marker{display:none;}
+.acc summary .pm{font-weight:400;font-size:18px;line-height:1;color:var(--accent);}
+.acc[open] summary .pm::before{content:"−";}
+.acc:not([open]) summary .pm::before{content:"+";}
+.acc-body{padding:0 2px 18px;font-size:13.5px;line-height:1.75;max-width:60ch;}
+.acc-body p{margin:0 0 .8em;}
+.acc-body .fn{font-size:11px;color:rgba(0,53,142,.7);}
+@media (max-width:900px){.stock-grid{grid-template-columns:minmax(0,1fr);}.order-form{margin-top:26px;}}
+
+/* ============================================================
+   COLOPHON
+   ============================================================ */
+.colophon{margin-top:clamp(72px,10vw,150px);border-top:2px solid var(--ink);padding-block:clamp(40px,6vw,80px) clamp(70px,8vw,110px);position:relative;}
+.colo-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,4vw,64px);}
+.colo-grid h4{margin:0 0 14px;font-size:10px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);}
+.colo-grid p,.colo-grid li{font-size:12.5px;line-height:1.8;letter-spacing:.02em;}
+.colo-grid p{margin:0 0 .9em;}
+.colo-grid ul{margin:0;padding:0;list-style:none;}
+.colo-grid a{text-decoration-thickness:1px;text-underline-offset:3px;}
+.colo-news{display:flex;border:1px solid var(--ink);margin-top:10px;background:#fff;max-width:320px;}
+.colo-news input{flex:1;min-width:0;border:0;background:transparent;padding:11px 12px;font:inherit;font-size:12px;color:var(--ink);}
+.colo-news input::placeholder{color:rgba(0,53,142,.5);}
+.colo-news input:focus-visible{outline:2px solid var(--punch);outline-offset:-2px;}
+.colo-news button{padding:0 16px;font-weight:700;font-size:11px;letter-spacing:.18em;background:var(--ink);color:var(--paper);}
+.colo-news button:hover{background:var(--ink-hover);}
+.colo-bottom{margin-top:clamp(32px,5vw,60px);border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;}
+.colo-mast{font-weight:700;font-size:clamp(2.6rem,9vw,8rem);line-height:.9;letter-spacing:-.04em;text-transform:uppercase;margin:clamp(28px,4vw,52px) 0 0;color:transparent;-webkit-text-stroke:1.3px var(--line);user-select:none;}
+@supports not ((-webkit-text-stroke:1px #000)){.colo-mast{color:var(--line-soft);}}
+@media (max-width:760px){.colo-grid{grid-template-columns:minmax(0,1fr);}}
+
+/* ============================================================
+   TOAST / CURSOR / LIGHTBOX / ANNOTATIONS
+   ============================================================ */
+.toast{position:fixed;left:50%;bottom:calc(var(--frame-inset) + 22px);transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:14px 26px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:0;pointer-events:none;z-index:80;transition:opacity .3s,transform .3s;max-width:min(92vw,560px);text-align:center;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.toast i{font-style:normal;color:var(--aqua);}
+@media (prefers-reduced-motion:reduce){.toast{transition:opacity .1s;transform:translate(-50%,0);}}
+
+#cursor{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent);z-index:100;pointer-events:none;transform:translate(-50%,-50%);display:none;transition:width .25s var(--ease-out),height .25s var(--ease-out),background-color .25s;}
+#cursor .cur-lab{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--paper);opacity:0;transition:opacity .2s;}
+#cursor.grow{width:66px;height:66px;background:var(--ink);}
+#cursor.grow .cur-lab{opacity:1;}
+html.fine-cursor #cursor{display:block;}
+
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(27,24,18,.92);display:grid;place-items:center;padding:clamp(16px,4vw,60px);}
+.lightbox[hidden]{display:none;}
+.lightbox figure{margin:0;max-width:min(1100px,100%);width:100%;}
+.lightbox img{width:100%;max-height:76vh;object-fit:contain;background:var(--charcoal);}
+.lightbox figcaption{color:var(--paper);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.lb-close{position:absolute;top:clamp(14px,3vw,30px);right:clamp(14px,3vw,30px);color:var(--paper);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(250,241,223,.5);padding:10px 18px;}
+.lb-close:hover{background:rgba(250,241,223,.15);}
+
+.mockup-pill{position:fixed;left:calc(var(--frame-inset) + 10px);bottom:calc(var(--frame-inset) + 14px);z-index:70;background:var(--ink);color:var(--paper);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:9px 16px;border-radius:100px;display:flex;align-items:center;gap:8px;}
+.mockup-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--aqua);opacity:.5;}
+.mockup-pill[aria-pressed="true"]{background:var(--punch);}
+.mockup-pill[aria-pressed="true"]::before{opacity:1;background:#fff;}
+.anno{position:absolute;z-index:55;display:none;max-width:270px;}
+body.annotations-on .anno{display:flex;gap:8px;align-items:flex-start;}
+.anno-n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--punch);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.anno-t{background:#fff;border:1px solid var(--punch);padding:8px 10px;font-size:10.5px;line-height:1.5;letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,0,0,.12);color:var(--charcoal);}
+.anno-t strong{display:block;color:var(--ink);}
+.anno-t .tag{display:inline-block;margin-top:4px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--punch);}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#stock-up">Skip to order form</a>
+
+<!-- print-page frame + running heads -->
+<div class="page-frame">
+  <p class="run run-tl" aria-hidden="true">REFRESH'D — ISSUE Nº1 · <span id="runFlavorTop">SOUR STRAWBERRIES</span></p>
+  <p class="run run-tr"><button type="button" id="cartBtn" aria-label="Cart, scroll to order form">CART (<strong id="cartCount">0</strong>)</button></p>
+  <p class="run run-bl" aria-hidden="true">FRUIT PAPER — THE SOUR ISSUE · SUMMER 2026</p>
+  <p class="run run-br"><a href="#stock-up">ORDER FORM — P.34 ↓</a></p>
+</div>
+
+<!-- ============ COVER ============ -->
+<header class="cover wrap" id="cover">
+  <div class="anno" style="top:8px;right:0;"><span class="anno-n">1</span><span class="anno-t"><strong>Product page as a magazine issue</strong> Masthead, issue rule &amp; table of contents replace the standard hero. <span class="tag">[Custom Liquid block]</span></span></div>
+  <h1 class="masthead" data-reveal>
+    <span class="rl" style="--i:0"><span>FRUIT</span></span>
+    <span class="rl" style="--i:1"><span class="outl">PAPER</span></span>
+  </h1>
+  <p class="issue-rule" data-fade>
+    <span>ISSUE <i>Nº1</i> — THE SOUR ISSUE</span>
+    <span>PUBLISH'D BY REFRESH'D</span>
+    <span>SUMMER 2026 · UTAH</span>
+    <span>SIX BAGS — <i>$29.94</i></span>
+  </p>
+
+  <div class="cover-grid">
+    <div>
+      <p class="kicker" data-fade style="--i:0">COVER STORY — THE STRAWBERRY DOSSIER</p>
+      <h2 class="cover-headline" data-reveal style="margin-top:18px;">
+        <span class="rl" style="--i:0"><span>SOUR TO</span></span>
+        <span class="rl" style="--i:1"><span class="outl">THE CORE,</span></span>
+        <span class="rl" style="--i:2"><span><span class="accent">CRUNCHY</span> TO</span></span>
+        <span class="rl" style="--i:3"><span>THE FINISH.</span></span>
+      </h2>
+      <p class="cover-lede" data-fade style="--i:1">Real strawberries, harvested ripe — infuz'd with sour to the core, then gently freeze-dried in small batches. Six 2&nbsp;oz bags, zero gummies harmed. This issue: the fruit, the crunch, the verdict, and where to sign.</p>
+
+      <nav aria-label="Table of contents">
+        <ol class="toc" data-fade style="--i:2">
+          <li><a href="#ch-fruit"><span class="toc-n">01</span><span class="toc-t">THE FRUIT</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">P.06</span></a></li>
+          <li><a href="#ch-crunch"><span class="toc-n">02</span><span class="toc-t">THE CRUNCH</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">P.18</span></a></li>
+          <li><a href="#ch-verdict"><span class="toc-n">03</span><span class="toc-t">THE VERDICT</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">P.26</span></a></li>
+          <li><a href="#stock-up"><span class="toc-n">04</span><span class="toc-t">STOCK UP</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">P.34</span></a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <figure class="cover-fig" data-fade style="--i:2;margin:0;">
+      <div class="plx-frame" data-plx>
+        <img src="./assets/bag-strawberries.png" alt="REFRESH'D sour strawberries pouch — strawberry-shaped bag with green leaf crown, only 60 calories per 12 pieces" loading="eager">
+      </div>
+      <figcaption class="figcap"><span><b>FIG. 00</b> — THE COVER SUBJECT</span><span>SHOT ON CREAM, NO RETOUCHING OF SOUR</span></figcaption>
+      <div class="barcode" aria-hidden="true"><span class="bars"></span><span>ISSN 2026-SOUR<br>DISPLAY UNTIL PUCKER'D</span></div>
+    </figure>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ CH 01 — THE FRUIT ============ -->
+<section class="chapter wrap" id="ch-fruit" aria-labelledby="ch1-title" style="position:relative;">
+  <div class="anno" style="top:110px;left:0;"><span class="anno-n">2</span><span class="anno-t"><strong>Line-masked reveals &amp; parallax figures</strong> IntersectionObserver + rAF, fully disabled under prefers-reduced-motion. <span class="tag">[Concept — needs theme code or app]</span></span></div>
+  <div class="chap-head">
+    <span class="chap-no" aria-hidden="true">01</span>
+    <h2 class="chap-title" id="ch1-title" data-reveal><span class="rl"><span>THE FRUIT</span></span></h2>
+    <p class="chap-meta">CHAPTER ONE — P.06<br>FIELD NOTES &amp; PROVENANCE</p>
+  </div>
+
+  <div class="fruit-lede-grid">
+    <h3 class="fruit-headline" data-reveal>
+      <span class="rl" style="--i:0"><span>SHAPED LIKE</span></span>
+      <span class="rl" style="--i:1"><span class="outl">REAL FRUIT.</span></span>
+      <span class="rl" style="--i:2"><span>BECAUSE IT IS.</span></span>
+    </h3>
+    <div class="fruit-copy" data-fade>
+      <p>Strawberries do not grow in bear shape. They do not arrive dusted in Red 40, and they have never once required invert sugar to be interesting. We start with real fruit, harvested ripe, and infuz'd with sour all the way to the core — no shortcuts, no syrup, no apologies.</p>
+      <p>Then we freeze-dry it: slowly, at low temperatures, in small batches, locking in the nutrients and trading the chew for a crackle. What comes out of the chamber is fruit with the volume turned up — feather-light, violently sour, and crunchy to the last piece.</p>
+      <ul class="spec-list" aria-label="Product specifications">
+        <li><span><span class="idxnum">i.</span>STARTS WITH</span><span>REAL FRUIT</span></li>
+        <li><span><span class="idxnum">ii.</span>ARTIFICIAL DYES</span><span>NONE</span></li>
+        <li><span><span class="idxnum">iii.</span>DIET</span><span>VEGAN · GLUTEN-FREE</span></li>
+        <li><span><span class="idxnum">iv.</span>FORMAT</span><span>SIX 2 OZ BAGS</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fig-split">
+    <div class="sticky-cap">
+      <p class="figcap"><b>FIG. 01</b> — FREEZE-DRIED AT PEAK RIPENESS
+        <em>Whole strawberries, sliced and freeze-dried until the sugars crystallize at the surface. The pucker is structural.</em>
+      </p>
+    </div>
+    <div class="figwrap" data-fade>
+      <div class="plx-frame fig-tall" data-plx>
+        <img src="./assets/infuzd-strawberry-scattered.png" alt="Grid of freeze-dried sour strawberry slices arranged on a pink backdrop" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <div class="fig-split rev">
+    <div class="sticky-cap">
+      <p class="figcap" style="text-align:right;margin-left:auto;"><b>FIG. 02</b> — THE POUR, DOCUMENT'D
+        <em>Contents under mild sour pressure. Each 2 oz bag holds an improbable quantity of fruit.</em>
+      </p>
+    </div>
+    <div class="figwrap" data-fade>
+      <div class="plx-frame fig-offset" data-plx style="margin-left:0;margin-right:auto;">
+        <img src="./assets/infuzd-strawberry-spilling-bag.png" alt="Freeze-dried sour strawberries spilling out of a REFRESH'D strawberry pouch" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <figure class="pullquote" data-fade>
+    <span class="qmark" aria-hidden="true">“</span>
+    <blockquote>
+      <p style="margin:0;">FREEZE-DRIED SOUR FRUIT THAT PACKS A <span class="outl-accent">SERIOUS PUCKER.</span></p>
+    </blockquote>
+    <figcaption>— THE EDITORS, WHO KEEP EATING THE PROPS</figcaption>
+  </figure>
+
+  <!-- CONTACT SHEET -->
+  <div style="position:relative;">
+    <div class="anno" style="top:-8px;right:0;"><span class="anno-n">3</span><span class="anno-t"><strong>Snap-scroll contact sheet</strong> Film-frame gallery generated from the product's media list. <span class="tag">[Custom Liquid block]</span></span></div>
+    <div class="sheet-head">
+      <h3>CONTACT SHEET — SELECTS FROM THE SHOOT</h3>
+      <p class="sheet-hint" aria-hidden="true">SCROLL →</p>
+    </div>
+    <div class="contact-sheet" role="region" aria-label="Contact sheet gallery, scrolls horizontally" tabindex="0">
+      <div class="frame-card">
+        <div class="frame-film"><button type="button" class="lb-open" data-cursor="VIEW" data-cap="FRAME 01 — THE PUCKER, MID-BITE"><img src="./assets/infuzd-strawberry-lifestyle-eating.png" alt="Woman biting a freeze-dried sour strawberry slice against an aqua backdrop" loading="lazy"></button></div>
+        <p class="frame-meta"><span class="fno">FRAME 01</span><span>THE PUCKER, MID-BITE</span></p>
+      </div>
+      <div class="frame-card">
+        <div class="frame-film"><button type="button" class="lb-open" data-cursor="VIEW" data-cap="FRAME 02 — GRAPES, ON THE COUNTER"><img src="./assets/infuzd-grape-lifestyle-counter.png" alt="REFRESH'D sour grapes pouch on a kitchen counter" loading="lazy"></button></div>
+        <p class="frame-meta"><span class="fno">FRAME 02</span><span>GRAPES, ON THE COUNTER</span></p>
+      </div>
+      <div class="frame-card">
+        <div class="frame-film"><button type="button" class="lb-open" data-cursor="VIEW" data-cap="FRAME 03 — MANGO, MID-CRUNCH"><img src="./assets/infuzd-mango-lifestyle-eating.png" alt="Person eating a freeze-dried sour mango piece" loading="lazy"></button></div>
+        <p class="frame-meta"><span class="fno">FRAME 03</span><span>MANGO, MID-CRUNCH</span></p>
+      </div>
+      <div class="frame-card">
+        <div class="frame-film"><button type="button" class="lb-open" data-cursor="VIEW" data-cap="FRAME 04 — PINEAPPLE, ON LOCATION"><img src="./assets/infuzd-pineapple-tropical.png" alt="REFRESH'D sour pineapples pouch in a tropical setting" loading="lazy"></button></div>
+        <p class="frame-meta"><span class="fno">FRAME 04</span><span>PINEAPPLE, ON LOCATION</span></p>
+      </div>
+      <div class="frame-card">
+        <div class="frame-film"><button type="button" class="lb-open" data-cursor="VIEW" data-cap="FRAME 05 — BLUEBERRY, THE POUR"><img src="./assets/infuzd-blueberry-spilling-bag.png" alt="Freeze-dried sour blueberries pouring from a REFRESH'D blueberry pouch" loading="lazy"></button></div>
+        <p class="frame-meta"><span class="fno">FRAME 05</span><span>BLUEBERRY, THE POUR</span></p>
+      </div>
+      <div class="frame-card">
+        <div class="frame-film"><button type="button" class="lb-open" data-cursor="VIEW" data-cap="FRAME 06 — THE TWO-FLAVOR DILEMMA"><img src="./assets/infuzd-variety-hands-two-flavors.png" alt="Two hands holding two different REFRESH'D flavor pouches" loading="lazy"></button></div>
+        <p class="frame-meta"><span class="fno">FRAME 06</span><span>THE TWO-FLAVOR DILEMMA</span></p>
+      </div>
+      <div class="frame-card">
+        <div class="frame-film"><button type="button" class="lb-open" data-cursor="VIEW" data-cap="FRAME 07 — POCKET EDITION"><img src="./assets/infuzd-strawberry-pocket.png" alt="REFRESH'D strawberry pouch tucked into a jacket pocket" loading="lazy"></button></div>
+        <p class="frame-meta"><span class="fno">FRAME 07</span><span>POCKET EDITION</span></p>
+      </div>
+    </div>
+    <hr class="hairline">
+  </div>
+</section>
+
+<!-- ============ CH 02 — THE CRUNCH ============ -->
+<section class="chapter wrap crunch" id="ch-crunch" aria-labelledby="ch2-title">
+  <div class="anno" style="top:120px;left:0;"><span class="anno-n">4</span><span class="anno-t"><strong>Count-up calorie audit</strong> Comparison figures stored as product metafields, animated on scroll. <span class="tag">[Custom Liquid block]</span></span></div>
+  <span class="big60" aria-hidden="true">60</span>
+  <div class="chap-head">
+    <span class="chap-no" aria-hidden="true">02</span>
+    <h2 class="chap-title" id="ch2-title" data-reveal><span class="rl"><span>THE CRUNCH</span></span></h2>
+    <p class="chap-meta">CHAPTER TWO — P.18<br>AN AUDIT OF SIXTY CALORIES</p>
+  </div>
+
+  <h3 class="crunch-headline" data-reveal>
+    <span class="rl" style="--i:0"><span>WHAT SIXTY</span></span>
+    <span class="rl" style="--i:1"><span>CALORIES <span class="outl">BUYS</span></span></span>
+    <span class="rl" style="--i:2"><span class="outl">YOU, AUDIT'D.</span></span>
+  </h3>
+  <p class="crunch-intro" data-fade>We commissioned a rigorous internal study (one intern, one kitchen scale) into the piece-for-piece economics of sour. The findings were not close. Sixty calories of gummy candy buys a modest handful; sixty calories of freeze-dried fruit buys a small, crunchy festival.</p>
+
+  <div class="audit" data-reveal>
+    <div class="audit-row us">
+      <p class="audit-name">REFRESH'D<small>SOUR FREEZE-DRIED FRUIT</small></p>
+      <p class="audit-num"><span data-count="30" data-dec="0">30</span><sub>PIECES</sub></p>
+      <div class="audit-barwrap" role="img" aria-label="Up to 30 pieces per 60 calories"><span class="audit-bar" style="--w:100%;"></span></div>
+    </div>
+    <div class="audit-row">
+      <p class="audit-name">SOUR PATCH KIDS<small>ORIGINAL</small></p>
+      <p class="audit-num"><span data-count="5.4" data-dec="1">5.4</span><sub>PIECES</sub></p>
+      <div class="audit-barwrap" role="img" aria-label="About 5.4 pieces per 60 calories"><span class="audit-bar" style="--w:18%;"></span></div>
+    </div>
+    <div class="audit-row">
+      <p class="audit-name">TROLLI<small>SOUR BRITE CRAWLERS</small></p>
+      <p class="audit-num"><span data-count="4.8" data-dec="1">4.8</span><sub>PIECES</sub></p>
+      <div class="audit-barwrap" role="img" aria-label="About 4.8 pieces per 60 calories"><span class="audit-bar" style="--w:16%;"></span></div>
+    </div>
+    <div class="audit-row">
+      <p class="audit-name">HARIBO<small>SOUR GOLDBEARS</small></p>
+      <p class="audit-num"><span data-count="6.5" data-dec="1">6.5</span><sub>PIECES</sub></p>
+      <div class="audit-barwrap" role="img" aria-label="About 6.5 pieces per 60 calories"><span class="audit-bar" style="--w:22%;"></span></div>
+    </div>
+    <p class="audit-foot">
+      <span>UNIT — PIECES PER 60 CALORIES</span>
+      <span>METHOD — PUBLICLY AVAILABLE LABELS, JULY 2026, NORMALIZED PER 2 OZ (57 G)</span>
+    </p>
+  </div>
+
+  <figure class="pullquote" data-fade>
+    <span class="qmark" aria-hidden="true">“</span>
+    <blockquote><p style="margin:0;"><span class="outl-accent">CRUNCHY,</span> NOT GUMMY. THIS IS NOT A COMPROMISE. IT IS AN UPGRADE.</p></blockquote>
+    <figcaption>— CH. 02, FINDINGS, PARAGRAPH ONE</figcaption>
+  </figure>
+</section>
+
+<!-- ============ CH 03 — THE VERDICT ============ -->
+<section class="chapter wrap" id="ch-verdict" aria-labelledby="ch3-title" style="position:relative;">
+  <div class="anno" style="top:110px;right:0;"><span class="anno-n">5</span><span class="anno-t"><strong>Comparison table as review column</strong> The live "US VS THEM" table recast as editorial reviews; same data source. <span class="tag">[Custom Liquid block]</span></span></div>
+  <div class="chap-head">
+    <span class="chap-no" aria-hidden="true">03</span>
+    <h2 class="chap-title" id="ch3-title" data-reveal><span class="rl"><span>THE VERDICT</span></span></h2>
+    <p class="chap-meta">CHAPTER THREE — P.26<br>THE COMPETITION, REVIEW'D</p>
+  </div>
+
+  <h3 class="crunch-headline" data-reveal style="margin-top:clamp(36px,5vw,70px);">
+    <span class="rl" style="--i:0"><span>GET YOUR SOUR FIX</span></span>
+    <span class="rl" style="--i:1"><span>FROM <span class="outl">ACTUAL FRUIT.</span></span></span>
+  </h3>
+
+  <div class="verdict-grid" data-fade>
+    <article class="review us">
+      <p class="rev-brand"><span>REFRESH'D</span><span class="no">Nº 001</span></p>
+      <h4>CRUNCHY. POPPABLE. <em>LIFE-CHANGING.</em></h4>
+      <dl>
+        <dt>STARTS WITH</dt><dd>Real Fruit</dd>
+        <dt>ARTIFICIAL DYES</dt><dd>None</dd>
+        <dt>THE BITE</dt><dd>Crackles, then vanishes. Up to 30 pieces per 60 calories.</dd>
+      </dl>
+      <p class="stampline">VERDICT — KEEP. SUBSCRIBE. HIDE FROM ROOMMATES.</p>
+    </article>
+    <article class="review">
+      <p class="rev-brand"><span>SOUR PATCH KIDS</span><span class="no">Nº 002</span></p>
+      <h4>CHEWY, MOUTH-DESTROYING</h4>
+      <dl>
+        <dt>STARTS WITH</dt><dd>Sugar, Invert Sugar, Corn Syrup</dd>
+        <dt>ARTIFICIAL DYES</dt><dd>Yellow 5, Yellow 6, Red 40, Blue 1</dd>
+        <dt>THE BITE</dt><dd>Roughly 5.4 pieces per 60 calories, each one a dental event.</dd>
+      </dl>
+    </article>
+    <article class="review">
+      <p class="rev-brand"><span>TROLLI</span><span class="no">Nº 003</span></p>
+      <h4>GUMMY, CLINGS TO TEETH</h4>
+      <dl>
+        <dt>STARTS WITH</dt><dd>Corn Syrup, Sugar, Gelatin</dd>
+        <dt>ARTIFICIAL DYES</dt><dd>Yellow 5, Yellow 6, Red 40, Blue 1, Titanium Dioxide</dd>
+        <dt>THE BITE</dt><dd>About 4.8 pieces per 60 calories. The pieces do not let go.</dd>
+      </dl>
+    </article>
+    <article class="review">
+      <p class="rev-brand"><span>HARIBO</span><span class="no">Nº 004</span></p>
+      <h4>RUBBERY, FIGHTS BACK</h4>
+      <dl>
+        <dt>STARTS WITH</dt><dd>Glucose Syrup, Sugar, Gelatin</dd>
+        <dt>ARTIFICIAL DYES</dt><dd>Yellow 5, Red 40, Blue 1</dd>
+        <dt>THE BITE</dt><dd>About 6.5 pieces per 60 calories, all of them structural.</dd>
+      </dl>
+    </article>
+  </div>
+  <p class="audit-foot" style="margin-top:14px;"><span>COMPETITOR DATA — PUBLIC LABELS AS OF JULY 2026, NORMALIZED PER 2 OZ (57 G)</span></p>
+
+  <div class="fig-split" style="margin-top:clamp(48px,7vw,90px);">
+    <div class="sticky-cap">
+      <p class="figcap"><b>FIG. 12</b> — THE FULL LINEUP, ASSEMBL'D
+        <em>Blueberries, mangos, grapes, pineapples, strawberries. Variety Pack available for the indecisive.</em>
+      </p>
+    </div>
+    <div class="figwrap" data-fade>
+      <div class="plx-frame fig-tall" data-plx>
+        <img src="./assets/infuzd-variety-lineup-counter.png" alt="All five REFRESH'D fruit-shaped pouches lined up on a kitchen counter" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPENDIX A — THE INDEX (flavor picker) ============ -->
+<section class="index-sec" id="index" aria-labelledby="index-title">
+  <div class="index-back" aria-hidden="true">
+    <img src="./assets/infuzd-strawberry-scattered.png" alt="" data-flavor="strawberries" class="on" loading="lazy">
+    <img src="./assets/infuzd-grape-scattered-purple.png" alt="" data-flavor="grapes" loading="lazy">
+    <img src="./assets/infuzd-mango-scattered.png" alt="" data-flavor="mangos" loading="lazy">
+    <img src="./assets/infuzd-pineapple-scattered.png" alt="" data-flavor="pineapples" loading="lazy">
+    <img src="./assets/infuzd-blueberry-scattered.png" alt="" data-flavor="blueberries" loading="lazy">
+    <img src="./assets/infuzd-variety-pantry-trio.png" alt="" data-flavor="variety" loading="lazy">
+    <div class="index-veil"></div>
+  </div>
+  <div class="wrap index-inner" style="position:relative;">
+    <div class="anno" style="top:-30px;right:0;"><span class="anno-n">6</span><span class="anno-t"><strong>Variant picker as typographic index</strong> Hover/select swaps a full-bleed backdrop, the ink accent, and the running header. <span class="tag">[Concept — needs theme code or app]</span></span></div>
+    <div class="index-head">
+      <h3 id="index-title">APPENDIX A — THE INDEX</h3>
+      <p class="sheet-hint">CHOOSE YOUR CHAPTER · SIX FLAVORS, ONE PRICE</p>
+    </div>
+    <div class="index-list" role="radiogroup" aria-label="Choose your flavor">
+      <button type="button" class="idx" role="radio" aria-checked="true" data-flavor="strawberries" style="--fa:#E40046;">
+        <span class="idx-no">Nº 01</span><span class="idx-name">STRAWBERRIES</span><span class="idx-dash" aria-hidden="true"></span><span class="idx-sel" aria-hidden="true">SELECT'D</span><span class="idx-page">P.06</span>
+      </button>
+      <button type="button" class="idx" role="radio" aria-checked="false" data-flavor="grapes" style="--fa:#6D2077;">
+        <span class="idx-no">Nº 02</span><span class="idx-name">GRAPES</span><span class="idx-dash" aria-hidden="true"></span><span class="idx-sel" aria-hidden="true">SELECT'D</span><span class="idx-page">P.10</span>
+      </button>
+      <button type="button" class="idx" role="radio" aria-checked="false" data-flavor="mangos" style="--fa:#C35A00;">
+        <span class="idx-no">Nº 03</span><span class="idx-name">MANGOS</span><span class="idx-dash" aria-hidden="true"></span><span class="idx-sel" aria-hidden="true">SELECT'D</span><span class="idx-page">P.14</span>
+      </button>
+      <button type="button" class="idx" role="radio" aria-checked="false" data-flavor="pineapples" style="--fa:#A87600;">
+        <span class="idx-no">Nº 04</span><span class="idx-name">PINEAPPLES</span><span class="idx-dash" aria-hidden="true"></span><span class="idx-sel" aria-hidden="true">SELECT'D</span><span class="idx-page">P.18</span>
+      </button>
+      <button type="button" class="idx" role="radio" aria-checked="false" data-flavor="blueberries" style="--fa:#2456A6;">
+        <span class="idx-no">Nº 05</span><span class="idx-name">BLUEBERRIES</span><span class="idx-dash" aria-hidden="true"></span><span class="idx-sel" aria-hidden="true">SELECT'D</span><span class="idx-page">P.22</span>
+      </button>
+      <button type="button" class="idx" role="radio" aria-checked="false" data-flavor="variety" style="--fa:#00358E;">
+        <span class="idx-no">Nº 06</span><span class="idx-name">VARIETY PACK</span><span class="idx-dash" aria-hidden="true"></span><span class="idx-sel" aria-hidden="true">SELECT'D</span><span class="idx-page">P.26</span>
+      </button>
+    </div>
+    <p class="audit-foot" style="margin-top:16px;"><span>SELECTION UPDATES THE ORDER FORM BELOW &amp; THE RUNNING HEAD ABOVE</span></p>
+  </div>
+</section>
+
+<!-- ============ CH 04 — STOCK UP ============ -->
+<section class="chapter wrap" id="stock-up" aria-labelledby="ch4-title" style="position:relative;">
+  <div class="chap-head">
+    <span class="chap-no" aria-hidden="true">04</span>
+    <h2 class="chap-title" id="ch4-title" data-reveal><span class="rl"><span>STOCK UP</span></span></h2>
+    <p class="chap-meta">CHAPTER FOUR — P.34<br>THE ORDER FORM</p>
+  </div>
+
+  <div class="stock-grid">
+    <div class="stock-copy">
+      <h3 class="fruit-headline" data-reveal>
+        <span class="rl" style="--i:0"><span>SUBSCRIBE TO</span></span>
+        <span class="rl" style="--i:1"><span class="outl">THE PAPER.</span></span>
+        <span class="rl" style="--i:2"><span>EAT THE ISSUE.</span></span>
+      </h3>
+      <p data-fade>Every delivery: six 2&nbsp;oz bags of sour freeze-dried fruit, printed — sorry, <em>packed</em> — and shipped from Utah in 1–2 days. Subscribers save 15% on every issue and may skip, pause, or cancel anytime. No gummy ever gets this kind of editorial treatment.</p>
+      <ul class="badge-list" aria-label="Product badges" data-fade>
+        <li>Real Fruit</li>
+        <li>No Artificial Dyes</li>
+        <li>Vegan</li>
+        <li>Gluten-Free</li>
+      </ul>
+    </div>
+
+    <div style="position:relative;">
+      <div class="anno" style="top:-14px;left:-10px;"><span class="anno-n">7</span><span class="anno-t"><strong>Buy box as printed order form</strong> Subscribe &amp; Save toggle wired to selling plans; live price + per-bag updates. <span class="tag">[Custom Liquid block]</span></span></div>
+      <div class="anno" style="bottom:120px;right:-8px;"><span class="anno-n">8</span><span class="anno-t"><strong>Badges &amp; free-shipping stamp</strong> Chip list and threshold text editable per store. <span class="tag">[Theme settings]</span></span></div>
+      <form class="order-form" id="orderForm" aria-label="Order form">
+        <div class="stamp" aria-hidden="true"><span>FREE US<br>SHIPPING<br>OVER $40 ★</span></div>
+        <p class="of-head"><span>ORDER FORM — Nº 04</span><span>SOUR FREEZE-DRIED FRUIT · 6 PACK</span></p>
+        <div class="of-body">
+          <div class="of-product">
+            <span class="of-thumb"><img id="buyThumb" src="./assets/bag-strawberries.png" alt="REFRESH'D sour strawberries pouch"></span>
+            <div>
+              <h4 class="of-title" id="buyTitle">SOUR STRAWBERRIES</h4>
+              <p class="of-sub">Six 2 oz bags · crunchy to the core</p>
+            </div>
+          </div>
+
+          <hr class="of-hr">
+          <p class="of-row-label" id="swatchLabel">FLAVOR — <span id="swatchName">STRAWBERRIES</span></p>
+          <div class="swatches" role="radiogroup" aria-labelledby="swatchLabel">
+            <button type="button" class="swatch" role="radio" aria-checked="true" data-flavor="strawberries" aria-label="Strawberries"><img src="./assets/bag-strawberries.png" alt=""></button>
+            <button type="button" class="swatch" role="radio" aria-checked="false" data-flavor="grapes" aria-label="Grapes"><img src="./assets/bag-grapes.png" alt=""></button>
+            <button type="button" class="swatch" role="radio" aria-checked="false" data-flavor="mangos" aria-label="Mangos"><img src="./assets/bag-mangos.png" alt=""></button>
+            <button type="button" class="swatch" role="radio" aria-checked="false" data-flavor="pineapples" aria-label="Pineapples"><img src="./assets/bag-pineapples.png" alt=""></button>
+            <button type="button" class="swatch" role="radio" aria-checked="false" data-flavor="blueberries" aria-label="Blueberries"><img src="./assets/bag-blueberries.png" alt=""></button>
+            <button type="button" class="swatch" role="radio" aria-checked="false" data-flavor="variety" aria-label="Variety Pack"><img src="./assets/bag-variety-pack.png" alt=""></button>
+          </div>
+
+          <hr class="of-hr">
+          <fieldset style="border:0;padding:0;margin:0;">
+            <legend class="of-row-label" style="padding:0;">PLAN — CHECK ONE</legend>
+            <div class="plan">
+              <label class="plan-opt">
+                <input type="radio" name="plan" value="sub" checked>
+                <span class="plan-top">
+                  <span class="plan-name">SUBSCRIBE — <span class="save">15% OFF, CANCEL ANYTIME</span></span>
+                  <span class="plan-price"><s>$29.94</s>$25.44</span>
+                </span>
+                <span class="plan-meta">$4.24 / bag · skip, pause, or cancel anytime</span>
+              </label>
+              <label class="plan-opt">
+                <input type="radio" name="plan" value="one">
+                <span class="plan-top">
+                  <span class="plan-name">ONE-TIME PURCHASE</span>
+                  <span class="plan-price">$29.94</span>
+                </span>
+                <span class="plan-meta">$4.99 / bag · no commitment, no pen pal</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <hr class="of-hr">
+          <div class="qty-total">
+            <div>
+              <p class="of-row-label" id="qtyLabel">QTY — SETS OF SIX</p>
+              <div class="stepper">
+                <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                <input id="qtyInput" value="1" inputmode="numeric" pattern="[0-9]*" aria-labelledby="qtyLabel" autocomplete="off">
+                <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <div class="total-line">
+              <p class="of-row-label t-lab" style="margin:0 0 2px;">TOTAL</p>
+              <p class="t-val" id="totalVal" style="margin:0;">$25.44</p>
+              <p class="t-per" id="perBag" style="margin:2px 0 0;">$4.24 / bag</p>
+            </div>
+          </div>
+
+          <button type="submit" class="atc" id="atcBtn" data-cursor="ADD">ADD TO CART — $25.44</button>
+          <p class="of-trust">SHIPS IN 1–2 DAYS FROM UTAH · FREE US SHIPPING OVER $40</p>
+
+          <div class="accordions">
+            <details class="acc">
+              <summary>INGREDIENTS &amp; NUTRITION<span class="pm" aria-hidden="true"></span></summary>
+              <div class="acc-body">
+                <p>Real fruit, freeze-dried at peak ripeness, with a sour kick. Strawberries bag: strawberries, citric acid — the whole list.<span aria-hidden="true">※</span></p>
+                <p>Only 60 calories per serving, and a serving is up to 30 pieces depending on the fruit. Crunchy, not gummy.</p>
+                <p class="fn">※ Example values — abridged ingredient list for mockup purposes.</p>
+              </div>
+            </details>
+            <details class="acc">
+              <summary>HOW IT'S MADE<span class="pm" aria-hidden="true"></span></summary>
+              <div class="acc-body">
+                <p>We freeze-dry real fruit slowly at low temperatures to lock in nutrients and create that signature crunch. Small batches, harvested ripe, infuz'd with sour to the core.</p>
+              </div>
+            </details>
+            <details class="acc">
+              <summary>SHIPPING &amp; RETURNS<span class="pm" aria-hidden="true"></span></summary>
+              <div class="acc-body">
+                <p>Orders ship in 1–2 business days from Utah. Free US shipping on orders over $40. Subscriptions can be skipped, paused, or cancelled anytime.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ COLOPHON ============ -->
+<footer class="colophon wrap" aria-label="Colophon">
+  <div class="anno" style="top:24px;right:0;"><span class="anno-n">9</span><span class="anno-t"><strong>Footer as colophon</strong> Policy links, newsletter, and the print jokes live in footer blocks. <span class="tag">[Custom Liquid block]</span></span></div>
+  <div class="colo-grid">
+    <div>
+      <h4>COLOPHON</h4>
+      <p><strong>FRUIT PAPER</strong>, The Sour Issue, Nº1. Publish'd by REFRESH'D. Set entirely in Inter — 400, 500 &amp; 700, no other typefaces were harmed. Printed on uncoated cream, 118 gsm, slightly sour to the touch. Printed, packed &amp; shipped from Utah in 1–2 days.</p>
+      <p class="fn" style="font-size:11px;color:rgba(0,53,142,.7);">※ Example values: page folios, frame numbers, ISSN, and the intern with the kitchen scale are editorial devices. Prices, flavors, badges and the 60-calorie piece counts reflect the live product.</p>
+    </div>
+    <div>
+      <h4>MASTHEAD</h4>
+      <ul>
+        <li>EDITOR-IN-CHIEF — A Strawberry</li>
+        <li>SOUR DIRECTION — Citric Acid</li>
+        <li>PHOTOGRAPHY — The Infuz'd Archive</li>
+        <li><a href="#cover">Back to cover ↑</a></li>
+        <li><a href="#stock-up">Order form — P.34</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>SUBSCRIPTIONS DESK</h4>
+      <p style="margin-bottom:4px;">Get exclusive deals and early access to new products.</p>
+      <form class="colo-news" id="newsForm">
+        <label class="visually-hidden" for="newsEmail">Email address</label>
+        <input type="email" id="newsEmail" placeholder="Email address" required>
+        <button type="submit">SIGN UP</button>
+      </form>
+      <ul style="margin-top:18px;">
+        <li><a href="#" aria-disabled="true">Privacy policy</a></li>
+        <li><a href="#" aria-disabled="true">Catalog</a></li>
+        <li><a href="#" aria-disabled="true">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="colo-mast" aria-hidden="true">REFRESH'D</p>
+  <div class="colo-bottom">
+    <span>© 2026 REFRESH'D — ALL PUCKERS RESERVED</span>
+    <span>CIRCULATION: UP TO 30 PIECES PER 60 CALORIES</span>
+  </div>
+</footer>
+
+<!-- overlays -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image zoom" hidden>
+  <button type="button" class="lb-close" id="lbClose">CLOSE ×</button>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption><span id="lbCap"></span><span>FRUIT PAPER — CONTACT SHEET</span></figcaption>
+  </figure>
+</div>
+
+<button type="button" class="mockup-pill" id="mockupToggle" aria-pressed="false" aria-label="Toggle mockup annotations">MOCKUP</button>
+
+<div id="cursor" aria-hidden="true"><span class="cur-lab" id="curLab"></span></div>
+
+<script>
+(function(){
+  'use strict';
+  var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+  var $  = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---------------- flavor state ---------------- */
+  var FLAVORS = {
+    strawberries:{ title:'SOUR STRAWBERRIES', run:'SOUR STRAWBERRIES', name:'STRAWBERRIES', accent:'#E40046', bag:'./assets/bag-strawberries.png', alt:"REFRESH'D sour strawberries pouch" },
+    grapes:{ title:'SOUR GRAPES', run:'SOUR GRAPES', name:'GRAPES', accent:'#6D2077', bag:'./assets/bag-grapes.png', alt:"REFRESH'D sour grapes pouch" },
+    mangos:{ title:'SOUR MANGOS', run:'SOUR MANGOS', name:'MANGOS', accent:'#C35A00', bag:'./assets/bag-mangos.png', alt:"REFRESH'D sour mangos pouch" },
+    pineapples:{ title:'SOUR PINEAPPLES', run:'SOUR PINEAPPLES', name:'PINEAPPLES', accent:'#A87600', bag:'./assets/bag-pineapples.png', alt:"REFRESH'D sour pineapples pouch" },
+    blueberries:{ title:'SOUR BLUEBERRIES', run:'SOUR BLUEBERRIES', name:'BLUEBERRIES', accent:'#2456A6', bag:'./assets/bag-blueberries.png', alt:"REFRESH'D sour blueberries pouch" },
+    variety:{ title:'SOUR VARIETY PACK', run:'THE VARIETY PACK', name:'VARIETY PACK', accent:'#00358E', bag:'./assets/bag-variety-pack.png', alt:"REFRESH'D variety pack — all five fruit pouches fanned out" }
+  };
+  var state = { flavor:'strawberries', plan:'sub', qty:1, cart:0 };
+  var PRICES = { sub:25.44, one:29.94, perSub:4.24, perOne:4.99 };
+
+  var runTop = $('#runFlavorTop'), buyTitle = $('#buyTitle'), buyThumb = $('#buyThumb'),
+      swatchName = $('#swatchName'), backImgs = $$('.index-back img');
+
+  function showBackdrop(key){
+    backImgs.forEach(function(im){ im.classList.toggle('on', im.getAttribute('data-flavor')===key); });
+  }
+  function setFlavor(key){
+    if(!FLAVORS[key]) return;
+    state.flavor = key;
+    var f = FLAVORS[key];
+    document.documentElement.style.setProperty('--accent', f.accent);
+    if(runTop) runTop.textContent = f.run;
+    if(buyTitle) buyTitle.textContent = f.title;
+    if(swatchName) swatchName.textContent = f.name;
+    if(buyThumb){ buyThumb.src = f.bag; buyThumb.alt = f.alt; }
+    $$('.idx').forEach(function(b){ b.setAttribute('aria-checked', String(b.getAttribute('data-flavor')===key)); });
+    $$('.swatch').forEach(function(b){ b.setAttribute('aria-checked', String(b.getAttribute('data-flavor')===key)); });
+    showBackdrop(key);
+    updatePrices();
+  }
+
+  function radioKeys(group, onPick){
+    group.forEach(function(btn, i){
+      btn.addEventListener('click', function(){ onPick(btn.getAttribute('data-flavor')); });
+      btn.addEventListener('keydown', function(e){
+        var d = 0;
+        if(e.key==='ArrowRight'||e.key==='ArrowDown') d = 1;
+        else if(e.key==='ArrowLeft'||e.key==='ArrowUp') d = -1;
+        else return;
+        e.preventDefault();
+        var n = (i + d + group.length) % group.length;
+        group[n].focus();
+        onPick(group[n].getAttribute('data-flavor'));
+      });
+    });
+  }
+  radioKeys($$('.idx'), setFlavor);
+  radioKeys($$('.swatch'), setFlavor);
+
+  /* backdrop preview on hover (index) */
+  $$('.idx').forEach(function(btn){
+    btn.addEventListener('mouseenter', function(){ showBackdrop(btn.getAttribute('data-flavor')); });
+    btn.addEventListener('focus', function(){ showBackdrop(btn.getAttribute('data-flavor')); });
+  });
+  var idxList = $('.index-list');
+  if(idxList){
+    idxList.addEventListener('mouseleave', function(){ showBackdrop(state.flavor); });
+    idxList.addEventListener('focusout', function(e){
+      if(!idxList.contains(e.relatedTarget)) showBackdrop(state.flavor);
+    });
+  }
+
+  /* ---------------- plan / qty / totals ---------------- */
+  var totalVal = $('#totalVal'), perBag = $('#perBag'), atcBtn = $('#atcBtn'), qtyInput = $('#qtyInput');
+  function money(n){ return '$' + n.toFixed(2); }
+  function updatePrices(){
+    var unit = state.plan==='sub' ? PRICES.sub : PRICES.one;
+    var per  = state.plan==='sub' ? PRICES.perSub : PRICES.perOne;
+    var total = unit * state.qty;
+    if(totalVal) totalVal.textContent = money(total);
+    if(perBag) perBag.textContent = money(per) + ' / bag';
+    if(atcBtn && !atcBtn.classList.contains('ok')) atcBtn.textContent = 'ADD TO CART — ' + money(total);
+  }
+  $$('input[name="plan"]').forEach(function(r){
+    r.addEventListener('change', function(){ state.plan = r.value; updatePrices(); });
+  });
+  function setQty(q){
+    q = Math.max(1, Math.min(99, isNaN(q) ? 1 : q));
+    state.qty = q;
+    if(qtyInput) qtyInput.value = q;
+    updatePrices();
+  }
+  var qm = $('#qtyMinus'), qp = $('#qtyPlus');
+  if(qm) qm.addEventListener('click', function(){ setQty(state.qty - 1); });
+  if(qp) qp.addEventListener('click', function(){ setQty(state.qty + 1); });
+  if(qtyInput) qtyInput.addEventListener('change', function(){ setQty(parseInt(qtyInput.value, 10)); });
+
+  /* ---------------- add to cart + toast ---------------- */
+  var toast = $('#toast'), cartCount = $('#cartCount'), toastTimer = null, atcTimer = null;
+  function showToast(html){
+    if(!toast) return;
+    toast.innerHTML = html;
+    toast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2800);
+  }
+  var orderForm = $('#orderForm');
+  if(orderForm) orderForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    state.cart += state.qty;
+    if(cartCount) cartCount.textContent = state.cart;
+    var f = FLAVORS[state.flavor];
+    var unit = state.plan==='sub' ? PRICES.sub : PRICES.one;
+    showToast("ADD'D TO CART — <i>" + f.title + " × " + state.qty + "</i> · " + money(unit*state.qty) +
+      (state.plan==='sub' ? " · SUBSCRIB'D" : ""));
+    if(atcBtn){
+      atcBtn.classList.add('ok');
+      atcBtn.textContent = "ADD'D TO CART ✓";
+      if(atcTimer) clearTimeout(atcTimer);
+      atcTimer = setTimeout(function(){ atcBtn.classList.remove('ok'); updatePrices(); }, 1800);
+    }
+  });
+  var cartBtn = $('#cartBtn');
+  if(cartBtn) cartBtn.addEventListener('click', function(){
+    var t = $('#stock-up');
+    if(t) t.scrollIntoView({behavior: RM.matches ? 'auto' : 'smooth'});
+  });
+
+  /* newsletter (mock) */
+  var newsForm = $('#newsForm');
+  if(newsForm) newsForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    showToast("SUBSCRIB'D TO THE PAPER — <i>WELCOME TO THE SOUR PRESS</i>");
+    newsForm.reset();
+  });
+
+  /* ---------------- accordions: sync aria-expanded ---------------- */
+  $$('.acc').forEach(function(d){
+    var s = $('summary', d);
+    if(!s) return;
+    s.setAttribute('aria-expanded', String(d.open));
+    d.addEventListener('toggle', function(){ s.setAttribute('aria-expanded', String(d.open)); });
+  });
+
+  /* ---------------- reveals (IO with fallback) ---------------- */
+  var revealEls = $$('[data-reveal], [data-fade]');
+  function revealAll(){ revealEls.forEach(function(el){ el.classList.add('in-view'); }); }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in-view'); io.unobserve(en.target); }
+      });
+    }, {threshold:.18, rootMargin:'0px 0px -8% 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else { revealAll(); }
+
+  /* ---------------- count-up numerals ---------------- */
+  var counters = $$('[data-count]');
+  function runCount(el){
+    var end = parseFloat(el.getAttribute('data-count')) || 0;
+    var dec = parseInt(el.getAttribute('data-dec'), 10) || 0;
+    if(RM.matches || !window.requestAnimationFrame){ el.textContent = end.toFixed(dec); return; }
+    var t0 = null, dur = 1400;
+    function step(ts){
+      if(t0===null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (end * eased).toFixed(dec);
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ runCount(en.target); cio.unobserve(en.target); }
+      });
+    }, {threshold:.5});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(function(el){ el.textContent = (parseFloat(el.getAttribute('data-count'))||0).toFixed(parseInt(el.getAttribute('data-dec'),10)||0); });
+  }
+
+  /* ---------------- parallax inside clipped frames ---------------- */
+  var plx = $$('[data-plx] img');
+  if(plx.length && !RM.matches && window.requestAnimationFrame){
+    var ticking = false;
+    function parallax(){
+      ticking = false;
+      var vh = window.innerHeight || 1;
+      plx.forEach(function(img){
+        var r = img.parentElement.getBoundingClientRect();
+        if(r.bottom < -40 || r.top > vh + 40) return;
+        var p = (r.top + r.height/2 - vh/2) / (vh/2 + r.height/2); // -1..1
+        p = Math.max(-1, Math.min(1, p));
+        img.style.transform = 'translate3d(0,' + (p * -6) + '%,0)';
+      });
+    }
+    function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(parallax); } }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll, {passive:true});
+    parallax();
+  }
+
+  /* ---------------- custom cursor (fine pointers, motion ok) ---------------- */
+  var fine = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+  if(fine && !RM.matches && window.requestAnimationFrame){
+    document.documentElement.classList.add('fine-cursor');
+    var cur = $('#cursor'), lab = $('#curLab');
+    var cx = -100, cy = -100, tx = -100, ty = -100, curRaf = null;
+    document.addEventListener('mousemove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if(curRaf===null) curRaf = requestAnimationFrame(follow);
+    }, {passive:true});
+    function follow(){
+      cx += (tx - cx) * .22; cy += (ty - cy) * .22;
+      cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
+      if(Math.abs(tx - cx) > .3 || Math.abs(ty - cy) > .3){ curRaf = requestAnimationFrame(follow); }
+      else { curRaf = null; }
+    }
+    document.addEventListener('mouseover', function(e){
+      var t = e.target && e.target.closest ? e.target.closest('[data-cursor]') : null;
+      if(t){ lab.textContent = t.getAttribute('data-cursor'); cur.classList.add('grow'); }
+      else { cur.classList.remove('grow'); }
+    }, {passive:true});
+  }
+
+  /* ---------------- lightbox ---------------- */
+  var lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbClose = $('#lbClose'), lastFocus = null;
+  function openLB(btn){
+    var img = $('img', btn);
+    if(!img || !lb) return;
+    lastFocus = btn;
+    lbImg.src = img.src;
+    lbImg.alt = img.alt || '';
+    lbCap.textContent = btn.getAttribute('data-cap') || '';
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+  function closeLB(){
+    if(!lb || lb.hidden) return;
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    if(lastFocus) lastFocus.focus();
+  }
+  $$('.lb-open').forEach(function(b){ b.addEventListener('click', function(){ openLB(b); }); });
+  if(lbClose) lbClose.addEventListener('click', closeLB);
+  if(lb){
+    lb.addEventListener('click', function(e){ if(e.target===lb) closeLB(); });
+    lb.addEventListener('keydown', function(e){ if(e.key==='Tab'){ e.preventDefault(); lbClose.focus(); } });
+  }
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLB(); });
+
+  /* ---------------- MOCKUP annotations toggle ---------------- */
+  var mt = $('#mockupToggle');
+  if(mt) mt.addEventListener('click', function(){
+    var on = mt.getAttribute('aria-pressed')==='true';
+    mt.setAttribute('aria-pressed', String(!on));
+    document.body.classList.toggle('annotations-on', !on);
+  });
+
+  /* init */
+  setFlavor('strawberries');
+})();
+</script>
+</body>
+</html>

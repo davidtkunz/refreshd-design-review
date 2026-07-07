@@ -1,0 +1,248 @@
+{% comment %}
+  ============================================================================
+  REFRESH'D — "60 Calories Gets You" comparison table (Custom Liquid block)
+  ============================================================================
+  HOW TO ADD:
+    Online Store → Themes → Customize → open the product template
+    ("Products → Default product") → in the left sidebar pick where you want it
+    (e.g. below the buy box) → Add block → Custom Liquid → paste this ENTIRE
+    file into the Liquid field → Save.
+
+  WHAT IT DOES:
+    Self-contained (HTML + CSS + minimal JS inline, no external requests).
+    Renders a 4-row brand comparison focused on "pieces per 60 calories",
+    with a count-up animation when scrolled into view and row hover highlight.
+    Fonts inherit from the theme's own font settings (the live store uses
+    Inter) — no @font-face or CDN calls here.
+
+  NOTES:
+    - JS in Custom Liquid is allowed by Shopify; this uses one small
+      IntersectionObserver and requestAnimationFrame. Keep it light — do not
+      add libraries here.
+    - Respects prefers-reduced-motion (numbers render instantly, no count-up).
+    - DATA [confirm]: piece counts below are Sour Patch Kids 5.4, Trolli 4.8,
+      HARIBO 6.5 per the fixed spec. The CURRENT live section shows Sour Patch
+      Kids as ~6.5 — confirm against the actual product labels and make the
+      two sections agree before publishing. The customer-facing footnote says
+      the numbers come from public nutrition labels — only publish once that
+      is actually true (recompute each count from the label yourself).
+    - If you keep the original "US VS THEM" section on the page too, remove
+      one — don't ship two competing comparison tables.
+  ============================================================================
+{% endcomment %}
+
+<div class="rcal" id="refreshd-cal-60">
+  <p class="rcal-eyebrow">US VS THEM</p>
+  <h2 class="rcal-heading">60 calories gets you&hellip;</h2>
+
+  <div class="rcal-scroll" role="region" aria-label="Pieces per 60 calories, REFRESH&#8217;D versus sour candy" tabindex="0">
+    <table class="rcal-table">
+      <caption class="rcal-visually-hidden">How many pieces 60 calories gets you: REFRESH&#8217;D compared with leading sour candies</caption>
+      <thead>
+        <tr>
+          <th scope="col">Brand</th>
+          <th scope="col" class="rcal-numcol">Pieces per 60 cal</th>
+          <th scope="col">The bite</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="rcal-us">
+          <th scope="row">REFRESH&#8217;D</th>
+          <td class="rcal-numcol">
+            <span class="rcal-upto">up to</span>
+            <span class="rcal-num" data-count="30" data-decimals="0">30</span>
+            <span class="rcal-unit">pieces</span>
+          </td>
+          <td><span class="rcal-check" aria-hidden="true">&#10003;</span> Crunchy. Real fruit.</td>
+        </tr>
+        <tr>
+          <th scope="row">Sour Patch Kids</th>
+          <td class="rcal-numcol">
+            <span class="rcal-num" data-count="5.4" data-decimals="1">5.4</span>
+            <span class="rcal-unit">pieces</span>
+          </td>
+          <td>Chewy</td>
+        </tr>
+        <tr>
+          <th scope="row">Trolli Sour Brite Crawlers</th>
+          <td class="rcal-numcol">
+            <span class="rcal-num" data-count="4.8" data-decimals="1">4.8</span>
+            <span class="rcal-unit">pieces</span>
+          </td>
+          <td>Gummy</td>
+        </tr>
+        <tr>
+          <th scope="row">HARIBO Sour Goldbears</th>
+          <td class="rcal-numcol">
+            <span class="rcal-num" data-count="6.5" data-decimals="1">6.5</span>
+            <span class="rcal-unit">pieces</span>
+          </td>
+          <td>Gummy</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="rcal-footnote">
+    Piece counts per 60 calories, calculated from each product&#8217;s publicly
+    available nutrition label as of July 2026.
+  </p>
+</div>
+
+<style>
+  /* Scoped: everything hangs off .rcal to avoid colliding with theme styles. */
+  .rcal {
+    --rcal-navy: #00358E;
+    --rcal-navy-hover: #003FA8;
+    --rcal-cream: #FAF1DF;
+    --rcal-accent: #E40046;
+    --rcal-green: #3ED660;
+    font-family: inherit; /* Inter, loaded by the theme */
+    color: var(--rcal-navy);
+    background: var(--rcal-cream);
+    border-radius: 16px;
+    padding: 2rem 1.25rem 1.25rem;
+    max-width: 62rem;
+    margin: 0 auto;
+  }
+  .rcal-eyebrow {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rcal-accent);
+    text-align: center;
+  }
+  .rcal-heading {
+    margin: 0 0 1.25rem;
+    font-weight: 700;
+    font-size: clamp(1.35rem, 3.5vw, 2rem);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  /* Horizontal scroll on narrow screens; the PAGE never scrolls sideways. */
+  .rcal-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .rcal-scroll:focus-visible { outline: 2px solid var(--rcal-navy); outline-offset: 2px; }
+
+  .rcal-table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .rcal-table th, .rcal-table td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 53, 142, 0.15);
+  }
+  .rcal-table thead th {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--rcal-navy);
+  }
+  .rcal-table tbody th[scope="row"] { font-weight: 500; }
+  .rcal-numcol { white-space: nowrap; }
+  .rcal-num {
+    font-weight: 700;
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums; /* stops layout jitter while counting */
+  }
+  .rcal-upto, .rcal-unit { font-size: 0.8rem; font-weight: 500; opacity: 0.8; }
+
+  /* Row hover / keyboard-focus highlight */
+  .rcal-table tbody tr { transition: background-color 160ms ease; }
+  .rcal-table tbody tr:hover,
+  .rcal-table tbody tr:focus-within { background: rgba(0, 53, 142, 0.06); }
+
+  /* REFRESH'D hero row */
+  .rcal-us {
+    background: #FFFFFF;
+    box-shadow: inset 4px 0 0 var(--rcal-accent);
+  }
+  .rcal-us:hover, .rcal-us:focus-within { background: #FFFFFF; }
+  .rcal-us .rcal-num { color: var(--rcal-accent); font-size: 1.9rem; }
+  .rcal-check {
+    display: inline-block;
+    color: var(--rcal-green);
+    font-weight: 700;
+    margin-right: 0.25rem;
+  }
+
+  .rcal-footnote {
+    margin: 1rem 0 0;
+    font-size: 0.72rem;
+    opacity: 0.7;
+    text-align: center;
+  }
+
+  /* Screen-reader-only caption — defined INLINE on purpose so it works even
+     where the theme's .visually-hidden utility isn't loaded. */
+  .rcal-visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 749px) {
+    .rcal { padding: 1.5rem 0.75rem 1rem; border-radius: 12px; }
+    .rcal-table th, .rcal-table td { padding: 0.7rem 0.75rem; }
+    .rcal-num { font-size: 1.25rem; }
+    .rcal-us .rcal-num { font-size: 1.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rcal-table tbody tr { transition: none; }
+  }
+</style>
+
+<script>
+  /* Count-up on scroll. One IntersectionObserver, no dependencies.
+     Numbers are pre-rendered at their final values in the HTML, so users
+     without JS (or with reduced motion) always see correct data. */
+  (function () {
+    var root = document.getElementById('refreshd-cal-60');
+    if (!root || root.dataset.rcalInit) return; /* guard against double-init */
+    root.dataset.rcalInit = '1';
+
+    var nums = root.querySelectorAll('.rcal-num[data-count]');
+    if (!nums.length) return;
+
+    var reduce = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return; /* keep static values */
+
+    function animate(el) {
+      var end = parseFloat(el.getAttribute('data-count'));
+      var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      var dur = 900, start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        p = 1 - Math.pow(1 - p, 3); /* ease-out cubic */
+        el.textContent = (end * p).toFixed(dec);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        animate(entry.target);
+      });
+    }, { threshold: 0.4 });
+
+    nums.forEach(function (el) {
+      el.textContent = (0).toFixed(parseInt(el.getAttribute('data-decimals') || '0', 10));
+      io.observe(el);
+    });
+  })();
+</script>

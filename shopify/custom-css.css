@@ -1,0 +1,184 @@
+/* ==========================================================================
+   REFRESH'D — Custom CSS for the Horizon theme (v1 background upgrade)
+   --------------------------------------------------------------------------
+   WHERE TO PUT THIS — IMPORTANT SIZE LIMIT:
+   Shopify caps the theme editor's Custom CSS fields: ~1,500 characters at
+   theme level (Customize → Theme settings → Custom CSS) and ~500 characters
+   per section. This file is ~8,600 characters, so it will NOT fit there.
+   Use the code editor instead:
+     Online Store → Themes → [your theme] → ⋯ → Edit code →
+     Assets → "Add a new asset" → create  refreshd-custom.css  → paste this
+     whole file → Save. Then open  layout/theme.liquid  and add, just before
+     </head>:
+         {{ 'refreshd-custom.css' | asset_url | stylesheet_tag }}
+   (Do this on a DUPLICATE theme first.)
+   If you only want one or two small blocks from this file, those can go in
+   the theme-level Custom CSS field instead — just stay under the limit and
+   strip the comments.
+
+   IMPORTANT — SELECTOR CAVEAT:
+   Horizon's internal class names can change between theme versions, and the
+   REFRESH'D custom sections use their own prefixes (rbb- buy box, ruvt-
+   comparison table, rfo- fun-outside). Everything below uses either plain
+   element selectors (body) or those known custom-section prefixes. If a rule
+   doesn't take effect: right-click the element on the live page → Inspect →
+   copy the class you see in DevTools and swap it into the selector here.
+   Keep specificity low (single class where possible) so the theme can still
+   override via its own settings.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1) BRAND + PER-FLAVOR ACCENT VARIABLE HOOKS
+   One place to tune colors. --refreshd-accent defaults to punch pink-red and
+   can be re-pointed per flavor: the buy-box gallery already stamps
+   data-flavor on slides — check DevTools for the exact attribute values
+   (e.g. "strawberry" vs "strawberries") and adjust the selectors below.
+   The per-flavor hex values are SUGGESTED starting points, not brand spec.
+   -------------------------------------------------------------------------- */
+:root {
+  --refreshd-cream:  #FAF1DF;
+  --refreshd-sage:   #EEF1EA;
+  --refreshd-navy:   #00358E;
+  --refreshd-navy-hover: #003FA8;
+  --refreshd-accent: #E40046; /* default: punch pink-red */
+  --refreshd-green:  #3ED660;
+  --refreshd-orange: #EE9441;
+}
+
+/* Per-flavor accent re-pointing. Anything inside an element carrying
+   data-flavor picks up its flavor's accent via var(--refreshd-accent).
+   Verify attribute values in DevTools before relying on these. */
+[data-flavor="strawberries"], [data-flavor="strawberry"] { --refreshd-accent: #E40046; }
+[data-flavor="grapes"],       [data-flavor="grape"]      { --refreshd-accent: #6B3FA0; } /* suggested */
+[data-flavor="mangos"],       [data-flavor="mango"]      { --refreshd-accent: #EE9441; } /* suggested */
+[data-flavor="pineapples"],   [data-flavor="pineapple"]  { --refreshd-accent: #E8B62C; } /* suggested */
+[data-flavor="blueberries"],  [data-flavor="blueberry"]  { --refreshd-accent: #2D6FD2; } /* suggested */
+[data-flavor="variety"], [data-flavor="variety-pack"]    { --refreshd-accent: #E40046; }
+
+
+/* --------------------------------------------------------------------------
+   2) LAYERED BACKGROUND: soft fruit-tone radial glows over cream + grain
+   Replaces the flat #FAF1DF with four barely-there radial washes (strawberry
+   pink, mango orange, blueberry aqua, in-stock green) plus a subtle film
+   grain from an inline data-URI SVG (feTurbulence noise — no network request).
+   background-color stays cream so nothing flashes while images paint.
+   Opacities are deliberately 4–6%: the glows should be felt, not seen.
+   -------------------------------------------------------------------------- */
+body {
+  background-color: var(--refreshd-cream, #FAF1DF);
+  background-image:
+    /* grain layer (tiles at 160px, ~4% opacity) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    /* strawberry glow — top left */
+    radial-gradient(60rem 42rem at 12% 6%,  rgba(228, 0, 70, 0.05),  transparent 62%),
+    /* mango glow — top right */
+    radial-gradient(52rem 38rem at 90% 18%, rgba(238, 148, 65, 0.06), transparent 62%),
+    /* blueberry/aqua glow — bottom left */
+    radial-gradient(56rem 44rem at 15% 88%, rgba(89, 203, 232, 0.06), transparent 62%),
+    /* fresh green glow — bottom right */
+    radial-gradient(46rem 32rem at 86% 92%, rgba(62, 214, 96, 0.05),  transparent 62%);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 160px 160px, auto, auto, auto, auto;
+}
+
+/* Pin the glows on large screens so they drift past content as you scroll.
+   Scoped to desktop only — background-attachment: fixed hurts scroll
+   performance on many mobile browsers, so phones keep the default. */
+@media (min-width: 990px) {
+  body {
+    background-attachment: scroll, fixed, fixed, fixed, fixed;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3) ALTERNATING SECTION TREATMENT HELPERS
+   Horizon lets flat section backgrounds hide the body glows. These helper
+   classes give you three "bands" to alternate down the page. Two ways to
+   apply them:
+   (a) Wrap the content in a Custom Liquid block whose outer <div> carries
+       the class, e.g. <div class="refreshd-band--sage"> ... </div>; or
+   (b) use each section's own Custom CSS box (select the section in the
+       theme editor → Custom CSS at the bottom of its settings panel).
+       Note: that box is scoped to the section, capped at ~500 characters,
+       and CANNOT target the outer shopify-section wrapper — target the
+       section's inner wrapper class (find it in DevTools), e.g.
+       .some-inner-wrapper { background-color: #EEF1EA; }
+   Where a section exposes a "custom class" setting, simply add:
+   refreshd-band--glass / refreshd-band--sage / refreshd-band--cream.
+   -------------------------------------------------------------------------- */
+
+/* Band A — "glass": lets the body glows show through with a soft cream veil.
+   Good for the buy box and comparison sections. */
+.refreshd-band--glass {
+  background-color: rgba(250, 241, 223, 0.55) !important;
+}
+
+/* Band B — solid sage, for calm breather sections (e.g. fun-outside). */
+.refreshd-band--sage {
+  background-color: var(--refreshd-sage, #EEF1EA) !important;
+}
+
+/* Band C — solid cream (matches the base), for sections that must sit flush. */
+.refreshd-band--cream {
+  background-color: var(--refreshd-cream, #FAF1DF) !important;
+}
+
+/* Known REFRESH'D custom sections: make their wrappers translucent so the
+   layered background reads through. Verify these prefixes in DevTools —
+   they exist on the current live theme (July 2026). Remove !important if the
+   theme editor stops respecting your color-scheme choices. */
+.rbb, .ruvt, .rfo {
+  background-color: transparent;
+}
+
+
+/* --------------------------------------------------------------------------
+   4) COMPARISON TABLE ("US VS THEM") HOVER POLISH
+   Row-level hover wash + a firmer lift on the REFRESH'D column. Selectors
+   target the ruvt- custom section; the tbody/td structure is standard HTML —
+   if the section is rebuilt, re-check the wrapper class in DevTools.
+   -------------------------------------------------------------------------- */
+.ruvt-scroll table tbody tr {
+  transition: background-color 160ms ease;
+}
+.ruvt-scroll table tbody tr:hover,
+.ruvt-scroll table tbody tr:focus-within {
+  background-color: rgba(0, 53, 142, 0.05); /* navy at 5% over cream */
+}
+/* Slight emphasis for the REFRESH'D answer cells on hover (2nd column). */
+.ruvt-scroll table tbody tr:hover td:nth-child(2) {
+  background-color: rgba(62, 214, 96, 0.10); /* in-stock green wash */
+}
+/* Keep the horizontal scroll region discoverable on keyboards. */
+.ruvt-scroll:focus-visible {
+  outline: 2px solid var(--refreshd-navy, #00358E);
+  outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   5) SMALL ACCENT HOOK EXAMPLES (safe to delete)
+   Demonstrates consuming --refreshd-accent so per-flavor re-pointing (block 1)
+   shows up somewhere visible. Adjust selectors to taste via DevTools.
+   -------------------------------------------------------------------------- */
+/* Selected flavor tile ring in the buy box picks up the flavor accent. */
+.rbb input[type="radio"]:checked + label,
+.rbb [aria-checked="true"] {
+  box-shadow: 0 0 0 2px var(--refreshd-accent, #E40046);
+}
+/* Benefit line keyword pop (harmless if the class is absent). */
+.rbb-benefit strong {
+  color: var(--refreshd-accent, #E40046);
+}
+
+
+/* --------------------------------------------------------------------------
+   6) REDUCED MOTION — respect user preference for any transitions above.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ruvt-scroll table tbody tr {
+    transition: none;
+  }
+}

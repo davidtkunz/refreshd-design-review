@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STICKER SHOCK — Sour Freeze-Dried Fruit 6-Pack | REFRESH'D</title>
+<meta name="description" content="Neo-brutalist mockup: REFRESH'D Sour Freeze-Dried Fruit — 6 Pack. Real fruit, real sour, crunchy not gummy.">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ============ FONTS ============ */
+@font-face{font-family:'Inter';src:url('./assets/inter_n4.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('./assets/inter_n5.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('./assets/inter_n7.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ============ TOKENS ============ */
+:root{
+  --cream:#FAF1DF; --sage:#EEF1EA; --paper:#FFFDF4;
+  --navy:#00358E; --navy-hover:#003FA8; --dark:#071B45;
+  --punch:#E40046; --aqua:#59CBE8; --gold:#FFB81C;
+  /* flavor-driven (repainted by JS) */
+  --f-accent:#E40046; --f-deep:#AF0036; --f-tint:#FFD9E3;
+  --bd:3px solid var(--navy);
+  --shadow:8px 8px 0 var(--navy);
+  --shadow-sm:5px 5px 0 var(--navy);
+  --halftone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='7' cy='7' r='3' fill='%2300358E' opacity='.13'/%3E%3Ccircle cx='21' cy='21' r='1.7' fill='%2300358E' opacity='.13'/%3E%3C/svg%3E");
+  --halftone-aqua:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%2359CBE8' opacity='.14'/%3E%3Ccircle cx='23' cy='23' r='1.8' fill='%2359CBE8' opacity='.14'/%3E%3C/svg%3E");
+  --stripes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M-3.5,3.5 l7,-7 M0,14 L14,0 M10.5,17.5 l7,-7' stroke='%2300358E' stroke-width='4' opacity='.16' fill='none'/%3E%3C/svg%3E");
+  --stripes-cream:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M-3.5,3.5 l7,-7 M0,14 L14,0 M10.5,17.5 l7,-7' stroke='%23FAF1DF' stroke-width='4' opacity='.18' fill='none'/%3E%3C/svg%3E");
+}
+
+/* ============ RESET-ISH ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:var(--cream); color:var(--navy);
+  font-weight:500; line-height:1.5; overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; height:auto; display:block}
+button{font:inherit; cursor:pointer; color:inherit}
+h1,h2,h3,h4,p,ul,figure,fieldset{margin:0}
+ul{padding:0; list-style:none}
+fieldset{border:0; padding:0; min-width:0}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--punch); outline-offset:3px; border-radius:4px}
+.on-punch :focus-visible, .btn-punch:focus-visible{outline-color:var(--navy)}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:-100px;left:12px;z-index:200;background:var(--navy);color:var(--cream);padding:12px 18px;font-weight:700;border:3px solid var(--cream);border-radius:10px;transition:top .15s}
+.skip-link:focus{top:12px}
+
+/* ============ GENERIC BRUTALIST BITS ============ */
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.card{background:var(--paper);border:var(--bd);border-radius:18px;box-shadow:var(--shadow)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  background:var(--paper);border:var(--bd);border-radius:14px;
+  box-shadow:6px 6px 0 var(--navy);
+  font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:.8em 1.3em;
+  transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .12s;
+  user-select:none;
+}
+.btn:hover{background:#fff}
+.btn:active{transform:translate(6px,6px) scale(.98,.95);box-shadow:0 0 0 var(--navy)}
+.btn-punch{background:var(--punch);color:#fff}
+.btn-punch:hover{background:#c9003e}
+.btn-navy{background:var(--navy);color:var(--cream)}
+.btn-navy:hover{background:var(--navy-hover)}
+.checker{height:24px;border-block:var(--bd);background:repeating-conic-gradient(var(--navy) 0 25%,var(--cream) 0 50%) 0 0/24px 24px}
+.eyebrow{display:inline-block;font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;background:var(--navy);color:var(--cream);padding:.45em 1em;border-radius:8px;transform:rotate(-1.2deg)}
+.display{
+  font-weight:700;text-transform:uppercase;line-height:.94;letter-spacing:-.015em;
+  -webkit-text-stroke:1.6px currentColor; /* fake-heavier than Inter 700 */
+}
+.outline-txt{color:transparent;-webkit-text-stroke:2.5px var(--cream)}
+
+/* reveal on scroll (hidden state only when JS is running) */
+.js .reveal{opacity:0;transform:translateY(22px) rotate(.4deg)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.34,1.4,.64,1)}
+@media (prefers-reduced-motion: reduce){ .js .reveal{opacity:1;transform:none} }
+
+/* ============ HEADER ============ */
+header.site{
+  position:sticky;top:0;z-index:60;background:var(--cream);
+  border-bottom:var(--bd);
+}
+.site-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;position:relative}
+.logo{font-weight:700;font-size:clamp(1.25rem,3vw,1.6rem);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;-webkit-text-stroke:1.2px var(--navy);display:inline-flex;align-items:center;gap:.35em;transform:rotate(-1deg)}
+.logo .drop{display:inline-grid;place-items:center;width:1.15em;height:1.15em;background:var(--punch);color:#fff;border:2.5px solid var(--navy);border-radius:50%;font-size:.72em;-webkit-text-stroke:0;box-shadow:2.5px 2.5px 0 var(--navy)}
+.site-nav{display:flex;gap:6px}
+.site-nav a{font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:.55em .8em;border:2.5px solid transparent;border-radius:10px}
+.site-nav a:hover{border-color:var(--navy);background:#fff;box-shadow:3px 3px 0 var(--navy)}
+.cart-btn{position:relative;border-radius:12px;padding:.55em 1em;font-size:.85rem}
+.cart-count{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding-inline:.25em;background:var(--punch);color:#fff;border:2.5px solid var(--navy);border-radius:999px;font-size:.8em;font-weight:700}
+@media (max-width:719px){ .site-nav{display:none} }
+
+/* ============ MARQUEE ============ */
+.marquee{background:var(--punch);color:var(--cream);border-bottom:var(--bd);overflow:hidden;position:relative}
+.marquee-track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee ul{display:flex;align-items:center;gap:0;padding-block:9px}
+.marquee li{display:flex;align-items:center;gap:.9em;padding-inline:.9em;font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.marquee li::after{content:"\2605";font-size:.9em;color:var(--gold);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){
+  .marquee-track{animation:none;width:auto}
+  .marquee{overflow-x:auto}
+  .marquee ul[aria-hidden]{display:none}
+}
+
+/* ============ HERO / BUY BOX ============ */
+.hero{padding-block:clamp(24px,4.5vw,56px);position:relative;background:var(--cream)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+@media (max-width:959px){ .hero-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* stage */
+.stage-wrap{position:relative}
+.stage{
+  position:relative;border:var(--bd);border-radius:22px;box-shadow:var(--shadow);
+  background:var(--f-tint) var(--halftone);
+  min-height:min(78vw,560px);
+  display:grid;place-items:center;overflow:visible;
+  padding:clamp(24px,5vw,48px);
+  transition:background-color .35s;
+}
+.stage-img{width:min(72%,400px);filter:drop-shadow(10px 12px 0 rgba(0,53,142,.28));transform:rotate(-3deg);will-change:transform}
+.stage-img.slam{animation:slam .55s cubic-bezier(.22,1.6,.36,1)}
+@keyframes slam{
+  0%{transform:translateY(-56px) rotate(5deg) scale(1.05);opacity:0}
+  55%{transform:translateY(6px) rotate(-4deg) scale(.97,1.02);opacity:1}
+  100%{transform:rotate(-3deg)}
+}
+.stage-img.shaking{animation:shake .7s ease}
+@keyframes shake{
+  0%,100%{transform:rotate(-3deg)}
+  12%{transform:rotate(4deg) translateX(-7px)}
+  25%{transform:rotate(-7deg) translateX(7px)}
+  38%{transform:rotate(5deg) translateX(-9px)}
+  52%{transform:rotate(-6deg) translateX(9px)}
+  66%{transform:rotate(4deg) translateX(-6px)}
+  82%{transform:rotate(-4deg) translateX(4px)}
+}
+.crunch-bubble{
+  position:absolute;top:14%;left:50%;transform:translateX(-50%) rotate(-4deg);
+  background:#fff;border:var(--bd);border-radius:999px;padding:.5em 1.1em;
+  font-weight:700;letter-spacing:.14em;box-shadow:var(--shadow-sm);
+  opacity:0;pointer-events:none;
+}
+.crunch-bubble.show{opacity:1}
+
+/* stickers */
+.sticker{position:absolute;display:grid;place-items:center;text-align:center;--rot:0deg;rotate:var(--rot);z-index:3}
+@keyframes wob{0%,100%{rotate:var(--rot)}30%{rotate:calc(var(--rot) + 5deg)}65%{rotate:calc(var(--rot) - 4deg)}}
+.sticker:hover{animation:wob .55s ease}
+.star-burst{
+  top:-26px;left:-14px;width:clamp(128px,15vw,168px);aspect-ratio:1;--rot:-10deg;
+  filter:drop-shadow(5px 6px 0 rgba(0,53,142,.85));
+}
+.star-burst .star-shape{
+  position:absolute;inset:0;background:var(--gold);
+  clip-path:polygon(50% 0%, 57.6% 11.7%, 69.1% 3.8%, 71.7% 17.6%, 85.4% 14.6%, 82.4% 28.3%, 96.2% 30.9%, 88.3% 42.4%, 100% 50%, 88.3% 57.6%, 96.2% 69.1%, 82.4% 71.7%, 85.4% 85.4%, 71.7% 82.4%, 69.1% 96.2%, 57.6% 88.3%, 50% 100%, 42.4% 88.3%, 30.9% 96.2%, 28.3% 82.4%, 14.6% 85.4%, 17.6% 71.7%, 3.8% 69.1%, 11.7% 57.6%, 0% 50%, 11.7% 42.4%, 3.8% 30.9%, 17.6% 28.3%, 14.6% 14.6%, 28.3% 17.6%, 30.9% 3.8%, 42.4% 11.7%);
+}
+.star-burst span{position:relative;z-index:1;font-weight:700;font-size:clamp(.68rem,1.4vw,.82rem);line-height:1.15;text-transform:uppercase;letter-spacing:.02em;max-width:72%;-webkit-text-stroke:.6px var(--navy)}
+.star-burst strong{display:block;font-size:1.7em;-webkit-text-stroke:1px var(--navy)}
+.seal{top:-18px;right:-10px;width:clamp(104px,12vw,136px);--rot:8deg;filter:drop-shadow(4px 5px 0 rgba(0,53,142,.85))}
+.seal svg{width:100%;height:auto;display:block}
+.price-tag{
+  bottom:26px;right:-14px;--rot:6deg;
+  background:#fff;border:var(--bd);border-radius:12px;box-shadow:var(--shadow-sm);
+  padding:.7em 1em .75em;min-width:132px;
+}
+.price-tag::before{ /* punched hole */
+  content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+  width:14px;height:14px;background:var(--cream);border:3px solid var(--navy);border-radius:50%;
+}
+.tag-string{position:absolute;bottom:150px;right:44px;width:64px;height:3px;background:var(--navy);transform:rotate(56deg);transform-origin:right center;z-index:2}
+.price-tag .tag-top{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.price-tag .tag-price{font-weight:700;font-size:1.5rem;-webkit-text-stroke:.8px var(--navy);line-height:1.1}
+.price-tag .tag-sub{font-size:.72rem;font-weight:700;color:var(--punch)}
+.stage-postal{position:absolute;left:14px;bottom:12px;display:flex;align-items:flex-end;gap:10px;z-index:3}
+.stamp{
+  border:3px dashed var(--navy);border-radius:8px;padding:.45em .7em;background:rgba(255,255,255,.72);
+  font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.35;
+  transform:rotate(-3deg);color:var(--navy);
+}
+.barcode-sm{transform:rotate(2deg)}
+.stage-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+.shake-btn{font-size:.85rem;background:var(--aqua)}
+.shake-btn:hover{background:#79d6ee}
+.loaded-chip{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:2.5px solid var(--navy);border-radius:999px;padding:.5em .9em;background:#fff;box-shadow:3px 3px 0 var(--navy)}
+.loaded-chip b{color:var(--f-deep)}
+
+/* buy column */
+.buy .kicker{font-size:.78rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;display:inline-block;border:2.5px solid var(--navy);background:#fff;border-radius:8px;padding:.4em .8em;box-shadow:3px 3px 0 var(--navy);transform:rotate(-.8deg)}
+.buy h1{
+  font-size:clamp(2.5rem,7.2vw,4.9rem);margin-top:16px;
+  text-shadow:5px 5px 0 var(--f-tint);
+  transition:text-shadow .35s;
+  overflow-wrap:anywhere;
+}
+.buy h1 .flavor-line{color:var(--f-accent);-webkit-text-stroke:2px var(--navy);transition:color .35s}
+.benefit{margin-top:10px;font-size:1.05rem;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips li{
+  font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  border:2.5px solid var(--navy);border-radius:999px;padding:.5em .95em;background:#fff;
+  box-shadow:3px 3px 0 var(--navy);display:inline-flex;align-items:center;gap:.45em;
+}
+.chips li::before{content:"\2713";display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:var(--f-accent);color:#fff;font-size:.82em;border:2px solid var(--navy);transition:background .35s}
+
+/* vending machine flavor picker */
+.vending{margin-top:26px;border:var(--bd);border-radius:18px;background:var(--sage);box-shadow:var(--shadow);padding:16px;position:relative}
+.vending-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.vending legend{float:left;width:100%;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.82rem;margin-bottom:12px}
+.vending legend b{color:var(--f-deep)}
+.coin-slot{width:34px;height:10px;border:3px solid var(--navy);border-radius:5px;background:#fff;position:absolute;top:18px;right:16px}
+.coin-slot::after{content:"";display:block;width:14px;height:2px;background:var(--navy);margin:1px auto 0}
+.vend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;clear:both}
+@media (max-width:429px){ .vend-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.vend{display:block;position:relative}
+.vend input{position:absolute;width:1px;height:1px;opacity:0}
+.vend-body{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  border:var(--bd);border-radius:14px;background:#fff;box-shadow:4px 4px 0 var(--navy);
+  padding:10px 6px 11px;text-align:center;cursor:pointer;
+  transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .12s,background .2s;
+}
+.vend-body:hover{background:var(--cream)}
+.vend-body img{width:52px;height:52px;object-fit:contain}
+.vend-code{font-size:.66rem;font-weight:700;letter-spacing:.14em;background:var(--navy);color:var(--cream);border-radius:6px;padding:.25em .6em}
+.vend-name{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+.vend input:checked + .vend-body{
+  background:var(--f-tint);transform:translate(4px,4px);box-shadow:0 0 0 var(--navy);
+}
+.vend input:checked + .vend-body .vend-code{background:var(--f-deep)}
+.vend input:checked + .vend-body::after{
+  content:"LOADED";position:absolute;top:-10px;right:-6px;rotate:6deg;
+  font-size:.55rem;font-weight:700;letter-spacing:.12em;background:var(--f-deep);color:#fff;
+  border:2.5px solid var(--navy);border-radius:999px;padding:.3em .6em;box-shadow:2px 2px 0 var(--navy);
+}
+.vend input:focus-visible + .vend-body{outline:4px solid var(--punch);outline-offset:3px}
+
+/* plan picker */
+.plans{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative}
+@media (max-width:519px){ .plans{grid-template-columns:minmax(0,1fr)} }
+.plan{display:block;position:relative}
+.plan input{position:absolute;width:1px;height:1px;opacity:0}
+.plan-body{
+  border:var(--bd);border-radius:14px;background:#fff;box-shadow:4px 4px 0 var(--navy);
+  padding:13px 14px;cursor:pointer;height:100%;
+  transition:transform .12s,box-shadow .12s,background .2s;
+}
+.plan-body:hover{background:var(--cream)}
+.plan input:checked + .plan-body{background:var(--f-tint);transform:translate(4px,4px);box-shadow:0 0 0 var(--navy)}
+.plan input:focus-visible + .plan-body{outline:4px solid var(--punch);outline-offset:3px}
+.plan-name{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.86rem;display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+.plan-save{font-size:.62rem;background:var(--punch);color:#fff;border:2px solid var(--navy);border-radius:999px;padding:.25em .6em;letter-spacing:.1em}
+.plan-price{margin-top:6px;font-weight:700;font-size:1.35rem;-webkit-text-stroke:.6px var(--navy)}
+.plan-price s{font-weight:500;font-size:.72em;-webkit-text-stroke:0;opacity:.6;margin-right:.35em}
+.plan-meta{font-size:.78rem;font-weight:500}
+.plan-micro{font-size:.7rem;font-weight:700;color:var(--f-deep);margin-top:4px;text-transform:uppercase;letter-spacing:.08em}
+
+/* qty + ATC */
+.buy-row{display:flex;gap:14px;margin-top:20px;align-items:stretch;flex-wrap:wrap;position:relative}
+.qty{
+  display:flex;align-items:center;border:var(--bd);border-radius:14px;background:#fff;
+  box-shadow:6px 6px 0 var(--navy);overflow:hidden;
+}
+.qty button{
+  width:52px;align-self:stretch;border:0;background:var(--sage);font-size:1.5rem;font-weight:700;
+  border-inline:3px solid var(--navy);
+}
+.qty button:first-of-type{border-left:0}
+.qty button:last-of-type{border-right:0}
+.qty button:hover:not(:disabled){background:var(--aqua)}
+.qty button:active:not(:disabled){transform:translateY(2px)}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+.qty input{
+  width:64px;border:0;text-align:center;font:inherit;font-weight:700;font-size:1.3rem;color:var(--navy);
+  background:repeating-linear-gradient(0deg,transparent 0 6px, rgba(0,53,142,.05) 6px 7px);
+}
+.qty input:focus{outline:none}
+.atc{
+  flex:1;min-width:min(240px,100%);font-size:clamp(1rem,2.2vw,1.2rem);border-radius:14px;padding:.9em 1em;
+  box-shadow:8px 8px 0 var(--navy);
+}
+.atc:active{transform:translate(8px,8px) scale(.98,.94);box-shadow:0 0 0 var(--navy)}
+.slam-note{
+  position:absolute;top:-58px;right:6px;display:flex;align-items:flex-end;gap:2px;
+  color:var(--punch);pointer-events:none;
+}
+.slam-note span{font-weight:700;letter-spacing:.14em;font-size:.72rem;text-transform:uppercase;transform:rotate(-7deg) translateY(-10px)}
+.trust{margin-top:16px;font-size:.85rem;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.trust::before{content:"\2691";color:var(--punch)}
+
+/* ============ FIGHT CARD ============ */
+.fight{
+  background:var(--dark) var(--halftone-aqua);color:var(--cream);
+  border-block:var(--bd);padding-block:clamp(40px,6vw,84px);position:relative;
+}
+.fight .eyebrow{background:var(--punch);color:#fff;transform:rotate(1deg)}
+.fight-title{margin-top:18px;font-size:clamp(2.1rem,6.4vw,4.4rem);color:var(--cream)}
+.fight-title .vs{
+  display:inline-grid;place-items:center;width:1.5em;height:1.5em;background:var(--punch);color:#fff;
+  border:3px solid var(--cream);border-radius:50%;font-size:.42em;-webkit-text-stroke:1px #fff;
+  transform:rotate(-8deg);vertical-align:.25em;margin-inline:.25em;box-shadow:4px 4px 0 rgba(0,0,0,.4);
+}
+.fight-sub{margin-top:12px;font-size:1.05rem;color:var(--aqua);font-weight:700;letter-spacing:.04em}
+.ring{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:16px;margin-top:34px;align-items:stretch}
+@media (max-width:1099px){ .ring{grid-template-columns:repeat(2,minmax(0,1fr))} .fighter-champ{grid-column:1/-1} }
+@media (max-width:679px){ .ring{grid-template-columns:minmax(0,1fr)} }
+.fighter{
+  background:var(--paper);color:var(--navy);border:var(--bd);border-radius:18px;
+  box-shadow:8px 8px 0 var(--punch);padding:18px;position:relative;
+}
+.fighter-champ{box-shadow:8px 8px 0 var(--aqua);background:var(--cream) var(--halftone)}
+.corner-tag{
+  position:absolute;top:-13px;left:14px;rotate:-3deg;
+  font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  background:var(--navy);color:var(--cream);border:2.5px solid var(--cream);border-radius:999px;padding:.4em .8em;
+}
+.fighter-champ .corner-tag{background:var(--punch);border-color:var(--navy);color:#fff}
+.fighter h3{font-size:1.15rem;text-transform:uppercase;letter-spacing:.02em;line-height:1.15;margin-top:8px;-webkit-text-stroke:.7px var(--navy)}
+.fighter-champ h3{font-size:1.6rem}
+.fighter .tagline{font-size:.78rem;font-weight:700;color:var(--punch);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+.fighter-champ .bag-thumb{width:min(58%,190px);margin:10px auto 2px;filter:drop-shadow(6px 7px 0 rgba(0,53,142,.25));transform:rotate(-2deg)}
+.statline{margin-top:14px}
+.statline dt{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.statline dd{margin:2px 0 0;font-weight:700;font-size:.92rem;line-height:1.3}
+.statline dd.big{font-size:1.45rem;-webkit-text-stroke:.6px var(--navy)}
+.meter{height:16px;border:2.5px solid var(--navy);border-radius:999px;background:#fff;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--punch) var(--stripes-cream)}
+.fighter-champ .meter i{background:var(--f-accent) var(--stripes-cream)}
+.verdict{
+  margin:44px auto 0;width:fit-content;max-width:100%;text-align:center;transform:rotate(-4deg);
+  border:5px double var(--punch);border-radius:16px;padding:18px clamp(18px,4vw,44px);
+  color:var(--punch);position:relative;background:rgba(228,0,70,.06);
+}
+.verdict::after{content:"";position:absolute;inset:5px;border:2px dashed var(--punch);border-radius:10px;pointer-events:none}
+.verdict .v-big{font-size:clamp(1.5rem,4.6vw,2.8rem);letter-spacing:.04em;-webkit-text-stroke:1.4px var(--punch)}
+.verdict .v-sub{font-size:.72rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;margin-top:6px;color:var(--cream)}
+.fight-footnote{margin-top:30px;font-size:.72rem;opacity:.75;max-width:70ch}
+
+/* ============ POLAROID STRIP ============ */
+.snaps{padding-block:clamp(40px,6vw,80px);background:var(--sage) var(--stripes);border-bottom:var(--bd)}
+.snaps h2{font-size:clamp(1.7rem,4.6vw,3rem);max-width:18ch}
+.snaps .sub{margin-top:10px;font-weight:500;max-width:52ch}
+.snap-rail{
+  display:flex;gap:clamp(14px,2.4vw,26px);overflow-x:auto;padding:34px 6px 26px;
+  scroll-snap-type:x proximity;
+}
+.snap-rail::-webkit-scrollbar{height:12px}
+.snap-rail::-webkit-scrollbar-thumb{background:var(--navy);border-radius:8px;border:3px solid var(--sage)}
+.snap{
+  flex:0 0 auto;width:min(72vw,270px);background:#fff;border:var(--bd);border-radius:8px;
+  box-shadow:var(--shadow-sm);padding:10px 10px 14px;scroll-snap-align:center;position:relative;
+}
+.snap:nth-child(odd){transform:rotate(-2.4deg)}
+.snap:nth-child(even){transform:rotate(2deg)}
+.snap img{width:100%;aspect-ratio:1/1.06;object-fit:cover;border:2.5px solid var(--navy);border-radius:4px}
+.snap figcaption{margin-top:10px;text-align:center;font-weight:700;letter-spacing:.16em;font-size:.78rem;text-transform:uppercase}
+.snap::before{ /* tape */
+  content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:92px;height:26px;background:rgba(89,203,232,.65);border:2px solid rgba(0,53,142,.35);
+}
+
+/* ============ REVIEWS ============ */
+.reviews{padding-block:clamp(40px,6vw,84px);background:var(--cream) var(--halftone)}
+.reviews h2{font-size:clamp(1.8rem,5vw,3.2rem)}
+.review-score{margin-top:10px;font-weight:700}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:clamp(16px,2.6vw,26px);margin-top:34px}
+.note{
+  border:var(--bd);border-radius:4px 22px 6px 20px;padding:22px 18px 18px;position:relative;
+  box-shadow:var(--shadow-sm);min-height:190px;
+}
+.note::before{ /* pin */
+  content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6d95,var(--punch) 65%);
+  border:3px solid var(--navy);box-shadow:2px 3px 0 rgba(0,53,142,.5);
+}
+.note:nth-child(1){transform:rotate(-2.2deg);background:#FFF3B0}
+.note:nth-child(2){transform:rotate(1.8deg);background:#FFD9E4}
+.note:nth-child(3){transform:rotate(-1.4deg);background:#D2E9FF}
+.note:nth-child(4){transform:rotate(2.4deg);background:#E9F5D8}
+.note:nth-child(5){transform:rotate(-2.8deg);background:#ECDBF6}
+.note .stars{color:var(--punch);letter-spacing:.18em;font-size:.95rem}
+.note p{margin-top:10px;line-height:1.55;font-size:.98rem}
+.rn-a{font-weight:700;text-transform:uppercase;-webkit-text-stroke:.5px currentColor}
+.rn-b{font-weight:700;color:transparent;-webkit-text-stroke:1.3px var(--navy);text-transform:uppercase}
+.rn-c{background:var(--navy);color:var(--cream);padding:.06em .3em;border-radius:4px;font-weight:700;text-transform:uppercase;display:inline-block;transform:rotate(-1.5deg)}
+.rn-d{background:var(--punch);color:#fff;padding:.06em .3em;border-radius:4px;font-weight:700;text-transform:uppercase;display:inline-block;transform:rotate(1.5deg)}
+.note footer{margin-top:12px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.note footer .vp{color:var(--navy);border-bottom:2px solid var(--punch)}
+.example-note{margin-top:22px;font-size:.74rem;font-weight:500;opacity:.8}
+
+/* ============ FAQ FLIP CARDS ============ */
+.faq{padding-block:clamp(40px,6vw,84px);background:var(--sage);border-block:var(--bd)}
+.faq h2{font-size:clamp(1.8rem,5vw,3.2rem)}
+.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(16px,2.4vw,24px);margin-top:32px}
+.faq-card{perspective:1200px;min-height:250px}
+.faq-inner{position:relative;width:100%;height:100%;min-height:inherit;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.34,1.3,.64,1)}
+.faq-card.open .faq-inner{transform:rotateY(180deg)}
+.faq-front,.faq-back{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:var(--bd);border-radius:18px;box-shadow:var(--shadow-sm);padding:20px;
+  display:flex;flex-direction:column;gap:10px;text-align:left;
+}
+.faq-front{background:var(--paper);width:100%}
+.faq-front:hover{background:#fff}
+.faq-card.open .faq-front{visibility:hidden;transition:visibility 0s .25s}
+.faq-back{background:var(--navy);color:var(--cream);transform:rotateY(180deg);visibility:hidden;transition:visibility 0s .25s;overflow:auto}
+.faq-card.open .faq-back{visibility:visible}
+.faq-no{font-size:.68rem;font-weight:700;letter-spacing:.24em;color:var(--punch)}
+.faq-back .faq-no{color:var(--aqua)}
+.faq-q{font-size:1.3rem;font-weight:700;text-transform:uppercase;line-height:1.15;-webkit-text-stroke:.5px currentColor}
+.faq-hint{margin-top:auto;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.faq-back p{font-size:.95rem;line-height:1.55}
+.faq-unflip{
+  margin-top:auto;align-self:flex-start;background:var(--cream);color:var(--navy);
+  border:2.5px solid var(--cream);border-radius:10px;padding:.5em .9em;
+  font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+.faq-unflip:hover{background:#fff}
+@media (prefers-reduced-motion: reduce){
+  .faq-inner{transition:none}
+  .faq-card.open .faq-front,.faq-back{transition:none}
+}
+/* no-JS fallback: show questions and answers stacked, skip the flip */
+html:not(.js) .faq-card{min-height:0}
+html:not(.js) .faq-inner{transform:none}
+html:not(.js) .faq-front,html:not(.js) .faq-back{position:static;transform:none;visibility:visible}
+html:not(.js) .faq-back{margin-top:10px}
+html:not(.js) .faq-hint,html:not(.js) .faq-unflip{display:none}
+
+/* ============ FINAL CTA ============ */
+.cta{
+  padding-block:clamp(48px,7vw,96px);text-align:center;position:relative;
+  background:var(--punch) var(--stripes-cream);color:#fff;border-bottom:var(--bd);
+}
+.cta h2{font-size:clamp(2.2rem,7vw,5rem);-webkit-text-stroke:2px #fff}
+.cta h2 .outline{color:transparent;-webkit-text-stroke:2.5px #fff}
+.cta p{margin-top:14px;font-weight:700;letter-spacing:.06em}
+.cta .btn{margin-top:26px;font-size:clamp(1rem,2.4vw,1.25rem);background:var(--cream);color:var(--navy);box-shadow:8px 8px 0 var(--navy)}
+.cta .btn:hover{background:#fff}
+.cta .btn:active{transform:translate(8px,8px) scale(.98,.95);box-shadow:0 0 0 var(--navy)}
+.cta .mini-bags{display:flex;justify-content:center;gap:6px;margin-top:30px;flex-wrap:wrap}
+.cta .mini-bags img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35))}
+
+/* ============ FOOTER ============ */
+footer.site{background:var(--cream);padding-block:clamp(36px,5vw,64px)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media (max-width:759px){ .foot-grid{grid-template-columns:minmax(0,1fr)} }
+.foot-grid h2{font-size:clamp(1.5rem,3.6vw,2.2rem)}
+.foot-grid .sub{margin-top:8px}
+.email-form{display:flex;margin-top:18px;max-width:440px;border:var(--bd);border-radius:999px;background:#fff;box-shadow:6px 6px 0 var(--navy);overflow:hidden}
+.email-form input{flex:1;min-width:0;border:0;background:transparent;padding:.95em 1.2em;font:inherit;color:var(--navy)}
+.email-form input::placeholder{color:rgba(0,53,142,.55)}
+.email-form input:focus{outline:none}
+.email-form button{border:0;border-left:3px solid var(--navy);background:var(--punch);color:#fff;font-weight:700;letter-spacing:.1em;padding:0 1.3em;text-transform:uppercase}
+.email-form button:hover{background:#c9003e}
+.foot-legal{margin-top:34px;padding-top:18px;border-top:3px solid var(--navy);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.78rem;font-weight:700;letter-spacing:.06em}
+
+/* ============ RECEIPT DRAWER ============ */
+.receipt-backdrop{position:fixed;inset:0;background:rgba(7,27,69,.5);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
+.receipt-backdrop.show{opacity:1;pointer-events:auto}
+.receipt{
+  position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(430px,94vw);z-index:95;
+  transform:translateX(110%);visibility:hidden;
+  transition:transform .35s cubic-bezier(.3,1.2,.4,1),visibility 0s .35s;
+  display:flex;flex-direction:column;pointer-events:none;
+  padding:14px 14px 0 0;
+}
+.receipt.open{transform:none;pointer-events:auto;visibility:visible;transition:transform .35s cubic-bezier(.3,1.2,.4,1),visibility 0s 0s}
+.receipt-paper{
+  background:var(--paper) repeating-linear-gradient(0deg,transparent 0 30px, rgba(0,53,142,.035) 30px 31px);
+  border:var(--bd);border-right-width:3px;border-radius:14px 0 0 0;box-shadow:-10px 10px 0 rgba(0,26,71,.35);
+  flex:1;overflow-y:auto;padding:22px 20px 60px;color:var(--navy);
+  clip-path:polygon(0% 0%, 100% 0%, 100% 100%, 95.8% 98.9%, 91.7% 100%, 87.5% 98.9%, 83.3% 100%, 79.2% 98.9%, 75% 100%, 70.8% 98.9%, 66.7% 100%, 62.5% 98.9%, 58.3% 100%, 54.2% 98.9%, 50% 100%, 45.8% 98.9%, 41.7% 100%, 37.5% 98.9%, 33.3% 100%, 29.2% 98.9%, 25% 100%, 20.8% 98.9%, 16.7% 100%, 12.5% 98.9%, 8.3% 100%, 4.2% 98.9%, 0% 100%);
+}
+.receipt-mono{letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.receipt h2{text-align:center;font-size:1.15rem;letter-spacing:.2em;font-weight:700;-webkit-text-stroke:.5px var(--navy)}
+.receipt .r-store{text-align:center;font-size:.68rem;letter-spacing:.26em;margin-top:6px;font-weight:700}
+.r-rule{border:0;border-top:2.5px dashed var(--navy);margin:16px 0;opacity:.6}
+.r-line{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;padding-block:7px;align-items:baseline}
+.r-line .r-name{font-weight:700;letter-spacing:.08em}
+.r-line .r-plan{display:block;font-size:.66rem;letter-spacing:.14em;opacity:.75;font-weight:500}
+.r-line .r-amt{font-weight:700;white-space:nowrap}
+.r-void{border:2px solid var(--navy);background:#fff;border-radius:6px;font-size:.6rem;font-weight:700;letter-spacing:.1em;padding:.3em .55em;margin-left:6px}
+.r-void:hover{background:var(--punch);color:#fff}
+.r-total{display:flex;justify-content:space-between;font-weight:700;font-size:1.05rem;letter-spacing:.1em}
+.r-ship{font-size:.72rem;font-weight:700;letter-spacing:.12em;margin-top:8px;color:var(--punch)}
+.r-empty{text-align:center;font-size:.85rem;letter-spacing:.12em;padding-block:26px;font-weight:700;opacity:.75}
+.r-stamp{margin:20px auto 0;width:fit-content;transform:rotate(-4deg)}
+.receipt-close{
+  position:absolute;top:26px;right:26px;width:44px;height:44px;border-radius:12px;font-size:1.3rem;font-weight:700;
+  background:var(--punch);color:#fff;border:var(--bd);box-shadow:4px 4px 0 var(--navy);
+}
+.receipt-close:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--navy)}
+.r-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.r-actions .btn{flex:1;font-size:.8rem;padding:.8em .6em}
+.barcode{display:block;margin:22px auto 0}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:120;
+  background:var(--navy);color:var(--cream);border:3px solid var(--cream);border-radius:14px;
+  box-shadow:0 0 0 3px var(--navy),8px 8px 0 rgba(0,26,71,.4);
+  padding:.85em 1.4em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;
+  transition:transform .3s cubic-bezier(.3,1.4,.5,1);max-width:min(90vw,480px);text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* ============ PARTICLES ============ */
+.fx-layer{position:fixed;inset:0;pointer-events:none;z-index:110;overflow:clip}
+.pt{position:fixed;width:12px;height:12px;border:2px solid var(--navy);will-change:transform,opacity}
+
+/* ============ ANNOTATIONS ============ */
+.mockup-pill{
+  position:fixed;left:14px;bottom:14px;z-index:130;
+  background:var(--gold);border:var(--bd);border-radius:999px;box-shadow:4px 4px 0 var(--navy);
+  font-weight:700;font-size:.75rem;letter-spacing:.18em;padding:.7em 1.2em;text-transform:uppercase;
+}
+.mockup-pill:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--navy)}
+.mockup-pill[aria-pressed="true"]{background:var(--punch);color:#fff}
+.anno{position:absolute;z-index:55;display:none}
+body.annos-on .anno{display:block}
+.anno-dot{
+  width:30px;height:30px;border-radius:50%;background:var(--punch);color:#fff;
+  border:3px solid #fff;box-shadow:0 0 0 3px var(--navy),3px 4px 0 3px rgba(0,26,71,.4);
+  font-weight:700;font-size:.85rem;display:grid;place-items:center;padding:0;
+}
+.anno-card{
+  position:absolute;top:calc(100% + 10px);left:0;width:min(270px,76vw);
+  background:#fff;border:var(--bd);border-radius:12px;box-shadow:var(--shadow-sm);
+  padding:12px 14px;font-size:.78rem;line-height:1.45;color:var(--navy);font-weight:500;z-index:56;
+}
+.anno-card b{display:block;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;margin-bottom:4px}
+.anno-tag{display:inline-block;margin-top:8px;font-size:.62rem;font-weight:700;letter-spacing:.08em;background:var(--navy);color:var(--cream);border-radius:6px;padding:.35em .6em;text-transform:uppercase}
+.anno.flip-card .anno-card{left:auto;right:0}
+
+/* ============ REDUCED MOTION GLOBAL ============ */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="logo" href="#main" aria-label="REFRESH'D — home">REFRESH<span class="drop" aria-hidden="true">'D</span></a>
+    <nav class="site-nav" aria-label="Page sections">
+      <a href="#fight">Fight card</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn cart-btn" id="cartBtn" type="button" aria-haspopup="dialog" aria-controls="receipt">
+      Cart <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+      <span class="sr-only" id="cartCountSr">, 0 packs</span>
+    </button>
+    <div class="anno flip-card" style="right:8px;top:calc(100% + 4px)">
+      <button class="anno-dot" type="button" aria-expanded="false" aria-label="Design note 5">5</button>
+      <div class="anno-card" hidden><b>Receipt cart drawer</b>Cart renders as a printed paper receipt with torn edge, void buttons and a live free-shipping meter.<span class="anno-tag">[Concept — needs theme code or app]</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MARQUEE ================= -->
+<p class="sr-only">Real fruit. Real sour. No artificial dyes. Vegan. Gluten-free. Crunchy, not gummy. Ships from Utah. Free US shipping over $40.</p>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <ul>
+      <li>Real fruit</li><li>Real sour</li><li>No artificial dyes</li><li>Vegan</li><li>Gluten-free</li><li>Crunchy not gummy</li><li>Ships from Utah</li><li>Free US shipping $40+</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>Real fruit</li><li>Real sour</li><li>No artificial dyes</li><li>Vegan</li><li>Gluten-free</li><li>Crunchy not gummy</li><li>Ships from Utah</li><li>Free US shipping $40+</li>
+    </ul>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ================= HERO / BUY BOX ================= -->
+  <section class="hero" aria-labelledby="pTitle">
+    <div class="anno" style="left:clamp(16px,4vw,40px);top:-14px">
+      <button class="anno-dot" type="button" aria-expanded="false" aria-label="Design note 6">6</button>
+      <div class="anno-card" hidden><b>Badge marquee</b>Scrolling claims strip above the hero; pauses on hover and disables motion for reduced-motion users (falls back to a scrollable row).<span class="anno-tag">[Custom Liquid block]</span></div>
+    </div>
+    <div class="wrap hero-grid">
+
+      <!-- STAGE -->
+      <div class="stage-wrap reveal">
+        <div class="stage" id="stage">
+          <img class="stage-img" id="stageImg" src="./assets/bag-strawberries.png"
+               alt="REFRESH'D Sour Strawberries pouch — a die-cut bag shaped like a strawberry" width="800" height="800">
+          <div class="sticker star-burst">
+            <div class="star-shape" aria-hidden="true"></div>
+            <span>Up to <strong>30</strong> pieces per 60 cal!</span>
+          </div>
+          <div class="sticker seal">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle cx="60" cy="60" r="57" fill="#fff"/>
+              <circle cx="60" cy="60" r="57" fill="none" stroke="#00358E" stroke-width="3"/>
+              <circle cx="60" cy="60" r="44" fill="var(--f-accent)" stroke="#00358E" stroke-width="3"/>
+              <circle cx="60" cy="60" r="50.5" fill="none" stroke="#00358E" stroke-width="1.5" stroke-dasharray="3 4"/>
+              <defs><path id="sealArc" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+              <text font-size="10.2" font-weight="700" fill="#00358E" letter-spacing="2.6">
+                <textPath href="#sealArc">NO ARTIFICIAL DYES ★ NO FAKE STUFF ★</textPath>
+              </text>
+              <text x="60" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">NO</text>
+              <text x="60" y="73" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">DYES</text>
+            </svg>
+            <span class="sr-only">No artificial dyes seal</span>
+          </div>
+          <span class="tag-string" aria-hidden="true"></span>
+          <div class="sticker price-tag" aria-hidden="true">
+            <span class="tag-top">6-pack · six 2 oz bags</span>
+            <span class="tag-price">$29.94</span>
+            <span class="tag-sub">$25.44 subscrib'd</span>
+          </div>
+          <div class="stage-postal" aria-hidden="true">
+            <span class="stamp">Snack-class mail<br>UT · 1–2 day dispatch</span>
+            <svg class="barcode-sm" width="74" height="30" viewBox="0 0 74 30">
+              <g fill="#00358E"><rect x="0" width="3" height="30"/><rect x="5" width="2" height="30"/><rect x="9" width="4" height="30"/><rect x="15" width="2" height="30"/><rect x="19" width="3" height="30"/><rect x="25" width="5" height="30"/><rect x="32" width="2" height="30"/><rect x="36" width="3" height="30"/><rect x="41" width="2" height="30"/><rect x="46" width="5" height="30"/><rect x="53" width="2" height="30"/><rect x="57" width="3" height="30"/><rect x="62" width="2" height="30"/><rect x="66" width="4" height="30"/><rect x="72" width="2" height="30"/></g>
+            </svg>
+          </div>
+          <p class="crunch-bubble" id="crunchBubble" aria-hidden="true">*CRUNCH CRUNCH*</p>
+        </div>
+        <div class="stage-actions">
+          <button class="btn shake-btn" id="shakeBtn" type="button">Shake the bag</button>
+          <span class="loaded-chip">Slot <b id="loadedCode">A1</b> loaded</span>
+        </div>
+        <div class="anno" style="left:-4px;top:-14px">
+          <button class="anno-dot" type="button" aria-expanded="false" aria-label="Design note 1">1</button>
+          <div class="anno-card" hidden><b>Sticker-stage hero</b>Die-cut pouch on a halftone tint that repaints per flavor, with starburst stat, no-dyes seal and hang-tag price stickers.<span class="anno-tag">[Custom Liquid block]</span></div>
+        </div>
+        <div class="anno" style="left:8px;bottom:-14px">
+          <button class="anno-dot" type="button" aria-expanded="false" aria-label="Design note 10">10</button>
+          <div class="anno-card" hidden><b>"Shake the bag" easter egg</b>Rattles the pouch and spills crunchy fruit-piece particles; reduced-motion users get a static *crunch* bubble instead.<span class="anno-tag">[Concept — needs theme code or app]</span></div>
+        </div>
+      </div>
+
+      <!-- BUY -->
+      <div class="buy reveal">
+        <p class="kicker">Sour Freeze-Dried Fruit — 6 Pack</p>
+        <h1 class="display" id="pTitle"><span class="flavor-line" id="displayTitle">Sour Strawberries</span></h1>
+        <p class="benefit">Freeze-dried sour fruit that packs a serious pucker. Real fruit, harvested ripe — infuz'd with sour to the core.</p>
+        <ul class="chips" aria-label="Product badges">
+          <li>Real Fruit</li><li>No Artificial Dyes</li><li>Vegan</li><li>Gluten-Free</li>
+        </ul>
+
+        <fieldset class="vending">
+          <legend>Flavor select — loaded: <b id="legendFlavor">Strawberries</b></legend>
+          <span class="coin-slot" aria-hidden="true"></span>
+          <div class="vend-grid" id="vendGrid">
+            <label class="vend">
+              <input type="radio" name="flavor" value="strawberries" checked>
+              <span class="vend-body"><span class="vend-code">A1</span><img src="./assets/bag-strawberries.png" alt=""><span class="vend-name">Strawberries</span></span>
+            </label>
+            <label class="vend">
+              <input type="radio" name="flavor" value="grapes">
+              <span class="vend-body"><span class="vend-code">A2</span><img src="./assets/bag-grapes.png" alt=""><span class="vend-name">Grapes</span></span>
+            </label>
+            <label class="vend">
+              <input type="radio" name="flavor" value="mangos">
+              <span class="vend-body"><span class="vend-code">A3</span><img src="./assets/bag-mangos.png" alt=""><span class="vend-name">Mangos</span></span>
+            </label>
+            <label class="vend">
+              <input type="radio" name="flavor" value="pineapples">
+              <span class="vend-body"><span class="vend-code">A4</span><img src="./assets/bag-pineapples.png" alt=""><span class="vend-name">Pineapples</span></span>
+            </label>
+            <label class="vend">
+              <input type="radio" name="flavor" value="blueberries">
+              <span class="vend-body"><span class="vend-code">A5</span><img src="./assets/bag-blueberries.png" alt=""><span class="vend-name">Blueberries</span></span>
+            </label>
+            <label class="vend">
+              <input type="radio" name="flavor" value="variety">
+              <span class="vend-body"><span class="vend-code">A6</span><img src="./assets/bag-variety-pack.png" alt=""><span class="vend-name">Variety Pack</span></span>
+            </label>
+          </div>
+          <div class="anno flip-card" style="right:-8px;top:-14px">
+            <button class="anno-dot" type="button" aria-expanded="false" aria-label="Design note 2">2</button>
+            <div class="anno-card" hidden><b>Vending-machine flavor picker</b>Variant selection as A1–A6 machine buttons; picking a slot slams the new bag onto the stage and repaints the accent color.<span class="anno-tag">[Concept — needs theme code or app]</span></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="plans">
+          <legend class="sr-only">Purchase type</legend>
+          <label class="plan">
+            <input type="radio" name="plan" value="sub" checked>
+            <span class="plan-body">
+              <span class="plan-name">Subscribe &amp; Save <span class="plan-save">−15%</span></span>
+              <span class="plan-price"><s>$29.94</s>$25.44</span>
+              <span class="plan-meta">$4.24 / bag</span>
+              <span class="plan-micro">Skip, pause, or cancel anytime</span>
+            </span>
+          </label>
+          <label class="plan">
+            <input type="radio" name="plan" value="one">
+            <span class="plan-body">
+              <span class="plan-name">One-time purchase</span>
+              <span class="plan-price">$29.94</span>
+              <span class="plan-meta">$4.99 / bag</span>
+              <span class="plan-micro">No strings. Just sour.</span>
+            </span>
+          </label>
+          <div class="anno" style="left:-10px;top:-14px">
+            <button class="anno-dot" type="button" aria-expanded="false" aria-label="Design note 3">3</button>
+            <div class="anno-card" hidden><b>Subscribe &amp; Save toggle</b>One-time vs 15%-off subscription with live total and per-bag price piped into the add-to-cart button.<span class="anno-tag">[Custom Liquid block]</span></div>
+          </div>
+        </fieldset>
+
+        <div class="buy-row">
+          <div class="slam-note" aria-hidden="true">
+            <svg width="86" height="52" viewBox="0 0 86 52" fill="none">
+              <path d="M6 8 C 26 30, 48 2, 66 24 C 71 30, 74 34, 77 40" stroke="#E40046" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M66 38 L 78 42 L 74 30" stroke="#E40046" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <span>Slam it!</span>
+          </div>
+          <div class="qty" role="group" aria-label="Quantity of 6-packs">
+            <button type="button" id="qtyMinus" aria-label="Decrease quantity" disabled>−</button>
+            <input id="qtyInput" value="1" readonly inputmode="none" aria-label="Quantity" size="2">
+            <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn-punch atc" id="atcBtn" type="button">Add to cart — $25.44</button>
+          <div class="anno flip-card" style="right:-8px;bottom:-16px">
+            <button class="anno-dot" type="button" aria-expanded="false" aria-label="Design note 4">4</button>
+            <div class="anno-card" hidden><b>Press-in buttons + sticker burst</b>Ticket-counter stepper and an add-to-cart that physically presses into its hard shadow, then fires a sticker-confetti burst.<span class="anno-tag">[Custom CSS]</span></div>
+          </div>
+        </div>
+        <p class="sr-only" role="status" id="priceSr"></p>
+        <p class="trust">Ships in 1–2 days from Utah · Free US shipping over $40</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="checker" aria-hidden="true"></div>
+
+  <!-- ================= FIGHT CARD ================= -->
+  <section class="fight" id="fight" aria-labelledby="fightTitle">
+    <div class="wrap">
+      <p class="eyebrow reveal">US VS THEM · Tonight! One pucker only!</p>
+      <h2 class="display fight-title reveal" id="fightTitle">
+        REFRESH'D <span class="vs" aria-hidden="true">VS</span><span class="sr-only">versus</span> <span class="outline-txt">The Gummy Gang</span>
+      </h2>
+      <p class="fight-sub reveal">Get your sour fix from actual fruit.</p>
+
+      <div class="ring">
+        <article class="fighter fighter-champ reveal">
+          <p class="corner-tag">Hometown hero · Utah</p>
+          <h3>REFRESH'D<br>Sour Freeze-Dried Fruit</h3>
+          <p class="tagline">Real fruit. Real sour.</p>
+          <img class="bag-thumb" id="champBag" src="./assets/bag-strawberries.png" alt="REFRESH'D sour fruit pouch shaped like the fruit inside" loading="lazy" width="800" height="800">
+          <dl class="statline">
+            <dt>60 calories gets you</dt>
+            <dd class="big">up to 30 pieces</dd>
+            <dd><span class="meter" role="img" aria-label="30 out of 30 on the pieces meter"><i style="width:100%"></i></span></dd>
+            <dt style="margin-top:12px">Starts with</dt>
+            <dd>Real Fruit</dd>
+            <dt style="margin-top:12px">Artificial dyes</dt>
+            <dd>None</dd>
+            <dt style="margin-top:12px">The bite</dt>
+            <dd>Crunchy. Poppable. Life-Changing.</dd>
+          </dl>
+        </article>
+
+        <article class="fighter reveal">
+          <p class="corner-tag">The Gummy Gang</p>
+          <h3>Sour Patch Kids Original</h3>
+          <p class="tagline">Chewy bruiser</p>
+          <dl class="statline">
+            <dt>60 calories gets you</dt>
+            <dd class="big">~5.4 pieces</dd>
+            <dd><span class="meter" role="img" aria-label="About 5.4 out of 30 on the pieces meter"><i style="width:18%"></i></span></dd>
+            <dt style="margin-top:12px">Starts with</dt>
+            <dd>Sugar, Invert Sugar, Corn Syrup</dd>
+            <dt style="margin-top:12px">Artificial dyes</dt>
+            <dd>Yellow 5, Yellow 6, Red 40, Blue 1</dd>
+            <dt style="margin-top:12px">The bite</dt>
+            <dd>Chewy, Mouth-Destroying</dd>
+          </dl>
+        </article>
+
+        <article class="fighter reveal">
+          <p class="corner-tag">The Gummy Gang</p>
+          <h3>Trolli Sour Brite Crawlers</h3>
+          <p class="tagline">Clings to teeth</p>
+          <dl class="statline">
+            <dt>60 calories gets you</dt>
+            <dd class="big">~4.8 pieces</dd>
+            <dd><span class="meter" role="img" aria-label="About 4.8 out of 30 on the pieces meter"><i style="width:16%"></i></span></dd>
+            <dt style="margin-top:12px">Starts with</dt>
+            <dd>Corn Syrup, Sugar, Gelatin</dd>
+            <dt style="margin-top:12px">Artificial dyes</dt>
+            <dd>Yellow 5, Yellow 6, Red 40, Blue 1, Titanium Dioxide</dd>
+            <dt style="margin-top:12px">The bite</dt>
+            <dd>Gummy, Clings to Teeth</dd>
+          </dl>
+        </article>
+
+        <article class="fighter reveal">
+          <p class="corner-tag">The Gummy Gang</p>
+          <h3>HARIBO Sour Goldbears</h3>
+          <p class="tagline">Rubbery veteran</p>
+          <dl class="statline">
+            <dt>60 calories gets you</dt>
+            <dd class="big">~6.5 pieces</dd>
+            <dd><span class="meter" role="img" aria-label="About 6.5 out of 30 on the pieces meter"><i style="width:22%"></i></span></dd>
+            <dt style="margin-top:12px">Starts with</dt>
+            <dd>Glucose Syrup, Sugar, Gelatin</dd>
+            <dt style="margin-top:12px">Artificial dyes</dt>
+            <dd>Yellow 5, Red 40, Blue 1</dd>
+            <dt style="margin-top:12px">The bite</dt>
+            <dd>Rubbery, Fights Back</dd>
+          </dl>
+        </article>
+      </div>
+
+      <div class="verdict reveal" role="note">
+        <p class="display v-big">Crunchy beats gummy</p>
+        <p class="v-sub">Judges' decision · Unanimous · Sour to the core</p>
+      </div>
+      <p class="fight-footnote">Competitor ingredient and calorie information from publicly available product labels as of July 2026. Comparisons normalized per 2 oz (57 g).</p>
+      <div class="anno" style="left:clamp(16px,4vw,40px);top:18px">
+        <button class="anno-dot" type="button" aria-expanded="false" aria-label="Design note 7">7</button>
+        <div class="anno-card" hidden><b>Fight-card comparison</b>The us-vs-them table restaged as a boxing poster: champ card vs three gummy challengers with pieces-per-60-cal meters and a verdict stamp.<span class="anno-tag">[Custom Liquid block]</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= POLAROID STRIP ================= -->
+  <section class="snaps" aria-labelledby="snapsTitle">
+    <div class="wrap" style="position:relative">
+      <h2 class="display reveal" id="snapsTitle">Shaped like real fruit. Because it is.</h2>
+      <p class="sub reveal">Harvested ripe, infuz'd with sour to the core, then gently freeze-dried in small batches. Evidence below.</p>
+      <div class="anno" style="left:clamp(16px,4vw,40px);top:14px">
+        <button class="anno-dot" type="button" aria-expanded="false" aria-label="Design note 8">8</button>
+        <div class="anno-card" hidden><b>Taped-snapshot photo rail</b>Lifestyle photography as a horizontal rail of taped polaroids with apostrophe-D caption stickers.<span class="anno-tag">[Theme settings]</span></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="snap-rail" role="region" aria-label="Lifestyle photos" tabindex="0">
+        <figure class="snap"><img src="./assets/infuzd-strawberry-spilling-bag.png" alt="Freeze-dried sour strawberries spilling out of a REFRESH'D pouch" loading="lazy"><figcaption>SPILL'D</figcaption></figure>
+        <figure class="snap"><img src="./assets/infuzd-variety-hands-two-flavors.png" alt="Two hands holding a pineapple piece and a strawberry piece against a purple background" loading="lazy"><figcaption>SHAR'D</figcaption></figure>
+        <figure class="snap"><img src="./assets/infuzd-mango-scattered.png" alt="Freeze-dried sour mango pieces scattered on an orange background" loading="lazy"><figcaption>SCATTER'D</figcaption></figure>
+        <figure class="snap"><img src="./assets/infuzd-grape-lifestyle-counter.png" alt="REFRESH'D sour grapes bag on a kitchen counter" loading="lazy"><figcaption>SNACK'D</figcaption></figure>
+        <figure class="snap"><img src="./assets/infuzd-blueberry-spilling-bag.png" alt="Freeze-dried sour blueberries pouring from a REFRESH'D pouch" loading="lazy"><figcaption>POUR'D</figcaption></figure>
+        <figure class="snap"><img src="./assets/infuzd-pineapple-tropical.png" alt="REFRESH'D sour pineapples bag in a tropical setting" loading="lazy"><figcaption>VACATION'D</figcaption></figure>
+        <figure class="snap"><img src="./assets/infuzd-strawberry-pocket.png" alt="REFRESH'D sour strawberries bag peeking out of a denim pocket" loading="lazy"><figcaption>STASH'D</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS ================= -->
+  <section class="reviews" id="reviews" aria-labelledby="revTitle">
+    <div class="wrap" style="position:relative">
+      <p class="eyebrow reveal">Hate mail from your taste buds</p>
+      <h2 class="display reveal" id="revTitle">Puckered people talking</h2>
+      <p class="review-score reveal">★ 4.9 / 5 from 1,214 puckered faces <span aria-hidden="true">※</span></p>
+      <div class="anno flip-card" style="right:clamp(16px,4vw,40px);top:0">
+        <button class="anno-dot" type="button" aria-expanded="false" aria-label="Design note 9">9</button>
+        <div class="anno-card" hidden><b>Ransom-note review wall</b>Reviews as pinned sticky notes with cut-out ransom typography; would pull real data from a review app.<span class="anno-tag">[Concept — needs theme code or app]</span></div>
+      </div>
+
+      <ul class="notes">
+        <li class="note reveal">
+          <p class="stars" aria-hidden="true">★★★★★</p><span class="sr-only">5 out of 5 stars.</span>
+          <p>my mouth is <span class="rn-d">suing</span> and I <span class="rn-a">don't care</span>. bought three more slots of <span class="rn-c">A1</span> immediately.</p>
+          <footer><span>Maya T.</span><span class="vp">Verified pucker</span></footer>
+        </li>
+        <li class="note reveal">
+          <p class="stars" aria-hidden="true">★★★★★</p><span class="sr-only">5 out of 5 stars.</span>
+          <p>ate the <span class="rn-b">whole bag</span> at my desk. zero regrets, only <span class="rn-c">dust</span>.</p>
+          <footer><span>Jordan K.</span><span class="vp">Verified pucker</span></footer>
+        </li>
+        <li class="note reveal">
+          <p class="stars" aria-hidden="true">★★★★★</p><span class="sr-only">5 out of 5 stars.</span>
+          <p>crunchy little <span class="rn-d">liars</span>. this is <span class="rn-a">fruit??</span> my kids think I bought them <span class="rn-c">candy</span>.</p>
+          <footer><span>Riley P.</span><span class="vp">Verified pucker</span></footer>
+        </li>
+        <li class="note reveal">
+          <p class="stars" aria-hidden="true">★★★★☆</p><span class="sr-only">4 out of 5 stars.</span>
+          <p>subscrib'd after one bag. the <span class="rn-c">skip</span> button remains <span class="rn-b">untouched</span>. minus one star because the grapes keep <span class="rn-a">disappearing</span>.</p>
+          <footer><span>Sam W.</span><span class="vp">Verified pucker</span></footer>
+        </li>
+        <li class="note reveal">
+          <p class="stars" aria-hidden="true">★★★★★</p><span class="sr-only">5 out of 5 stars.</span>
+          <p><span class="rn-a">sour patch kids</span> could <span class="rn-d">never</span>. thirty pieces for 60 calories is a <span class="rn-c">cheat code</span>.</p>
+          <footer><span>Alexis B.</span><span class="vp">Verified pucker</span></footer>
+        </li>
+      </ul>
+      <p class="example-note">※ Example reviews, ratings and counts, invented for this design mockup.</p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap" style="position:relative">
+      <p class="eyebrow reveal">The fine print, chunky edition</p>
+      <h2 class="display reveal" id="faqTitle">Flip for answers</h2>
+      <div class="anno flip-card" style="right:clamp(16px,4vw,40px);top:0">
+        <button class="anno-dot" type="button" aria-expanded="false" aria-label="Design note 11">11</button>
+        <div class="anno-card" hidden><b>FAQ flip cards</b>Accordion content as chunky 3D flip cards with proper aria-expanded state; reduced motion swaps the flip for an instant toggle.<span class="anno-tag">[Custom Liquid block]</span></div>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card reveal">
+          <div class="faq-inner">
+            <button class="faq-front" type="button" aria-expanded="false" aria-controls="faqA1">
+              <span class="faq-no">Q.01</span>
+              <span class="faq-q">Is it really just fruit?</span>
+              <span class="faq-hint">Tap to flip ↻</span>
+            </button>
+            <div class="faq-back" id="faqA1" tabindex="-1">
+              <span class="faq-no">A.01</span>
+              <p>Real fruit, harvested ripe — infuz'd with sour to the core, then gently freeze-dried in small batches. No artificial dyes. Vegan. Gluten-free.</p>
+              <button class="faq-unflip" type="button">↩ Flip back</button>
+            </div>
+          </div>
+        </div>
+        <div class="faq-card reveal">
+          <div class="faq-inner">
+            <button class="faq-front" type="button" aria-expanded="false" aria-controls="faqA2">
+              <span class="faq-no">Q.02</span>
+              <span class="faq-q">How do you make it crunch?</span>
+              <span class="faq-hint">Tap to flip ↻</span>
+            </button>
+            <div class="faq-back" id="faqA2" tabindex="-1">
+              <span class="faq-no">A.02</span>
+              <p>We freeze-dry real fruit slowly at low temperatures to lock in nutrients and create that signature crunch. Crunchy, not gummy. Ever.</p>
+              <button class="faq-unflip" type="button">↩ Flip back</button>
+            </div>
+          </div>
+        </div>
+        <div class="faq-card reveal">
+          <div class="faq-inner">
+            <button class="faq-front" type="button" aria-expanded="false" aria-controls="faqA3">
+              <span class="faq-no">Q.03</span>
+              <span class="faq-q">How does the subscription work?</span>
+              <span class="faq-hint">Tap to flip ↻</span>
+            </button>
+            <div class="faq-back" id="faqA3" tabindex="-1">
+              <span class="faq-no">A.03</span>
+              <p>Subscribe &amp; Save 15%: $25.44 per 6-pack, which works out to $4.24 a bag. Skip, pause, or cancel anytime — no hostage negotiations.</p>
+              <button class="faq-unflip" type="button">↩ Flip back</button>
+            </div>
+          </div>
+        </div>
+        <div class="faq-card reveal">
+          <div class="faq-inner">
+            <button class="faq-front" type="button" aria-expanded="false" aria-controls="faqA4">
+              <span class="faq-no">Q.04</span>
+              <span class="faq-q">When does it ship?</span>
+              <span class="faq-hint">Tap to flip ↻</span>
+            </button>
+            <div class="faq-back" id="faqA4" tabindex="-1">
+              <span class="faq-no">A.04</span>
+              <p>Orders ship in 1–2 business days from Utah, and US shipping is free on orders over $40. Your pucker won't wait long.</p>
+              <button class="faq-unflip" type="button">↩ Flip back</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="cta on-punch" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <h2 class="display" id="ctaTitle">Get <span class="outline">stuck</span> on sour.</h2>
+      <p>Six 2 oz bags · crunchy, not gummy · free US shipping over $40</p>
+      <button class="btn" id="ctaAtc" type="button">Add my 6-pack — $25.44</button>
+      <div class="mini-bags" aria-hidden="true">
+        <img src="./assets/bag-strawberries.png" alt="" loading="lazy"><img src="./assets/bag-grapes.png" alt="" loading="lazy"><img src="./assets/bag-mangos.png" alt="" loading="lazy"><img src="./assets/bag-pineapples.png" alt="" loading="lazy"><img src="./assets/bag-blueberries.png" alt="" loading="lazy"><img src="./assets/bag-variety-pack.png" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <h2 class="display">Join our email list</h2>
+      <p class="sub">Get exclusive deals and early access to new products.</p>
+      <form class="email-form" id="emailForm" novalidate>
+        <label class="sr-only" for="emailInput">Email</label>
+        <input id="emailInput" type="email" placeholder="Email address" autocomplete="email">
+        <button type="submit">Sign up</button>
+      </form>
+    </div>
+    <div>
+      <p style="font-weight:700;letter-spacing:.06em">REFRESH'D — sour to the core. Shaped like real fruit. Because it is.</p>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <span>© 2026 REFRESH'D</span>
+    <span>Design mockup — "STICKER SHOCK" · not a live store</span>
+  </div>
+</footer>
+
+<!-- ================= RECEIPT DRAWER ================= -->
+<div class="receipt-backdrop" id="receiptBackdrop"></div>
+<aside class="receipt" id="receipt" role="dialog" aria-modal="true" aria-label="Cart receipt" aria-hidden="true">
+  <div class="receipt-paper receipt-mono">
+    <button class="receipt-close" id="receiptClose" type="button" aria-label="Close cart">×</button>
+    <h2>Snack receipt</h2>
+    <p class="r-store">REFRESH'D · SLC, UTAH · LANE 06</p>
+    <hr class="r-rule">
+    <div id="receiptLines"></div>
+    <hr class="r-rule">
+    <p class="r-total"><span>Subtotal</span><span id="receiptSubtotal">$0.00</span></p>
+    <p class="r-ship" id="receiptShip">Free US shipping over $40</p>
+    <p style="font-size:.66rem;margin-top:10px;opacity:.7">Taxes calculated at checkout. This receipt is a design mockup.</p>
+    <div class="r-actions">
+      <button class="btn btn-navy" id="checkoutBtn" type="button">Checkout</button>
+      <button class="btn" id="clearCartBtn" type="button">Void all</button>
+    </div>
+    <svg class="barcode" width="180" height="44" viewBox="0 0 180 44" aria-hidden="true">
+      <g fill="#00358E"><rect x="0" width="4" height="36"/><rect x="7" width="2" height="36"/><rect x="12" width="6" height="36"/><rect x="21" width="2" height="36"/><rect x="26" width="3" height="36"/><rect x="33" width="7" height="36"/><rect x="43" width="2" height="36"/><rect x="48" width="4" height="36"/><rect x="55" width="2" height="36"/><rect x="60" width="6" height="36"/><rect x="70" width="3" height="36"/><rect x="76" width="2" height="36"/><rect x="81" width="5" height="36"/><rect x="89" width="2" height="36"/><rect x="94" width="3" height="36"/><rect x="101" width="6" height="36"/><rect x="110" width="2" height="36"/><rect x="115" width="4" height="36"/><rect x="122" width="2" height="36"/><rect x="127" width="6" height="36"/><rect x="136" width="3" height="36"/><rect x="142" width="2" height="36"/><rect x="147" width="5" height="36"/><rect x="155" width="2" height="36"/><rect x="160" width="3" height="36"/><rect x="166" width="6" height="36"/><rect x="175" width="2" height="36"/></g>
+      <text x="90" y="43" text-anchor="middle" font-size="7" font-weight="700" fill="#00358E" letter-spacing="4">0060·SOUR·2026</text>
+    </svg>
+    <div class="r-stamp stamp">Snack-class mail · thank you for getting sour</div>
+  </div>
+</aside>
+
+<div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<button class="mockup-pill" id="mockupPill" type="button" aria-pressed="false">Mockup · notes</button>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- data ---------- */
+  var FLAVORS = {
+    strawberries:{code:'A1',name:'Strawberries',title:"Sour Strawberries",accent:'#E40046',deep:'#AF0036',tint:'#FFD9E3',pieces:['#F2647E','#E40046','#FFB3C4'],img:'./assets/bag-strawberries.png',alt:"REFRESH'D Sour Strawberries pouch — a die-cut bag shaped like a strawberry"},
+    grapes:{code:'A2',name:'Grapes',title:"Sour Grapes",accent:'#7A3B96',deep:'#5B2775',tint:'#ECDBF6',pieces:['#B07CC8','#7A3B96','#D9BDE8'],img:'./assets/bag-grapes.png',alt:"REFRESH'D Sour Grapes pouch — a die-cut bag shaped like a bunch of grapes"},
+    mangos:{code:'A3',name:'Mangos',title:"Sour Mangos",accent:'#FF8200',deep:'#8F4900',tint:'#FFE3C2',pieces:['#FFA94D','#FF8200','#FFD199'],img:'./assets/bag-mangos.png',alt:"REFRESH'D Sour Mangos pouch — a die-cut bag shaped like a mango"},
+    pineapples:{code:'A4',name:'Pineapples',title:"Sour Pineapples",accent:'#EFA900',deep:'#7A5600',tint:'#FFEFC4',pieces:['#F7C948','#EFA900','#FFE08A'],img:'./assets/bag-pineapples.png',alt:"REFRESH'D Sour Pineapples pouch — a die-cut bag shaped like a pineapple"},
+    blueberries:{code:'A5',name:'Blueberries',title:"Sour Blueberries",accent:'#0072CE',deep:'#00539B',tint:'#D2E9FF',pieces:['#5AA9E6','#0072CE','#A8D2F5'],img:'./assets/bag-blueberries.png',alt:"REFRESH'D Sour Blueberries pouch — a die-cut bag shaped like a blueberry"},
+    variety:{code:'A6',name:'Variety Pack',title:"Sour Everything",accent:'#59CBE8',deep:'#14606F',tint:'#DDF4FB',pieces:['#E40046','#7A3B96','#FF8200','#F7C948','#0072CE','#59CBE8'],img:'./assets/bag-variety-pack.png',alt:"REFRESH'D Variety Pack — five fruit-shaped pouches fanned out"}
+  };
+  var PRICE = { sub:{unit:25.44, perBag:4.24, label:'Subscribe & Save 15%'}, one:{unit:29.94, perBag:4.99, label:'One-time purchase'} };
+  var FREE_SHIP = 40;
+
+  var state = { flavor:'strawberries', plan:'sub', qty:1, cart:[] };
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return '$' + n.toFixed(2); }
+  function reduced(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  var stageImg=$('stageImg'), champBag=$('champBag'), displayTitle=$('displayTitle'),
+      legendFlavor=$('legendFlavor'), loadedCode=$('loadedCode'),
+      atcBtn=$('atcBtn'), ctaAtc=$('ctaAtc'), qtyInput=$('qtyInput'),
+      qtyMinus=$('qtyMinus'), qtyPlus=$('qtyPlus'), priceSr=$('priceSr'),
+      toastEl=$('toast'), fxLayer=$('fxLayer'),
+      receipt=$('receipt'), receiptBackdrop=$('receiptBackdrop'), receiptClose=$('receiptClose'),
+      receiptLines=$('receiptLines'), receiptSubtotal=$('receiptSubtotal'), receiptShip=$('receiptShip'),
+      cartBtn=$('cartBtn'), cartCount=$('cartCount'), cartCountSr=$('cartCountSr'),
+      crunchBubble=$('crunchBubble'), stage=$('stage');
+
+  /* ---------- buy state UI ---------- */
+  function updateBuyUI(slam){
+    var f = FLAVORS[state.flavor];
+    var root = document.documentElement.style;
+    root.setProperty('--f-accent', f.accent);
+    root.setProperty('--f-deep', f.deep);
+    root.setProperty('--f-tint', f.tint);
+
+    displayTitle.textContent = f.title;
+    legendFlavor.textContent = f.name;
+    loadedCode.textContent = f.code;
+    stageImg.src = f.img; stageImg.alt = f.alt;
+    champBag.src = f.img;
+
+    var p = PRICE[state.plan];
+    var total = p.unit * state.qty;
+    atcBtn.textContent = 'Add to cart — ' + fmt(total);
+    ctaAtc.textContent = 'Add my 6-pack — ' + fmt(total);
+    qtyInput.value = state.qty;
+    qtyMinus.disabled = state.qty <= 1;
+    qtyPlus.disabled = state.qty >= 99;
+    priceSr.textContent = f.title + ', ' + p.label + ', quantity ' + state.qty +
+      ', total ' + fmt(total) + ', ' + fmt(p.perBag) + ' per bag.';
+
+    if (slam && !reduced()){
+      stageImg.classList.remove('slam');
+      void stageImg.offsetWidth;
+      stageImg.classList.add('slam');
+    }
+  }
+
+  document.querySelectorAll('input[name="flavor"]').forEach(function(r){
+    r.addEventListener('change', function(){ state.flavor = r.value; updateBuyUI(true); });
+  });
+  document.querySelectorAll('input[name="plan"]').forEach(function(r){
+    r.addEventListener('change', function(){ state.plan = r.value; updateBuyUI(false); });
+  });
+  qtyMinus.addEventListener('click', function(){ if(state.qty>1){ state.qty--; updateBuyUI(false);} });
+  qtyPlus.addEventListener('click', function(){ if(state.qty<99){ state.qty++; updateBuyUI(false);} });
+
+  /* ---------- toast ---------- */
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- particles ---------- */
+  function spawnParticles(x, y, colors, n, mode){
+    if (reduced() || !fxLayer || typeof Element.prototype.animate !== 'function') return;
+    for (var i=0;i<n;i++){
+      var el = document.createElement('span');
+      el.className = 'pt';
+      var size = 8 + Math.random()*10;
+      el.style.width = size+'px'; el.style.height = size+'px';
+      el.style.background = colors[i % colors.length];
+      el.style.borderRadius = Math.random() > .5 ? '50%' : '3px';
+      el.style.left = x+'px'; el.style.top = y+'px';
+      fxLayer.appendChild(el);
+      var ang = mode==='burst' ? (Math.PI*2*i/n) + Math.random()*.5 : (Math.PI/2) + (Math.random()-.5)*1.1;
+      var dist = mode==='burst' ? 70+Math.random()*110 : 90+Math.random()*160;
+      var dx = Math.cos(ang)*dist, dy = mode==='burst' ? Math.sin(ang)*dist : Math.abs(Math.sin(ang))*dist;
+      var rot = (Math.random()-.5)*540;
+      var anim = el.animate([
+        { transform:'translate(-50%,-50%) rotate(0deg)', opacity:1 },
+        { transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px)) rotate('+rot+'deg)', opacity:0 }
+      ], { duration: 650+Math.random()*450, easing:'cubic-bezier(.2,.8,.4,1)' });
+      anim.onfinish = (function(node){ return function(){ if(node.parentNode) node.parentNode.removeChild(node); }; })(el);
+    }
+  }
+
+  /* ---------- shake the bag ---------- */
+  var crunchTimer=null;
+  $('shakeBtn').addEventListener('click', function(){
+    var f = FLAVORS[state.flavor];
+    if (reduced()){
+      crunchBubble.classList.add('show');
+      if(crunchTimer) clearTimeout(crunchTimer);
+      crunchTimer = setTimeout(function(){ crunchBubble.classList.remove('show'); }, 1400);
+      return;
+    }
+    stageImg.classList.remove('shaking');
+    void stageImg.offsetWidth;
+    stageImg.classList.add('shaking');
+    var r = stageImg.getBoundingClientRect();
+    spawnParticles(r.left + r.width/2, r.top + r.height*0.78, f.pieces, 14, 'fall');
+  });
+
+  /* ---------- cart / receipt ---------- */
+  function cartPacks(){ return state.cart.reduce(function(s,l){ return s+l.qty; },0); }
+  function cartSubtotal(){ return state.cart.reduce(function(s,l){ return s + PRICE[l.plan].unit*l.qty; },0); }
+
+  function renderReceipt(){
+    var packs = cartPacks();
+    cartCount.textContent = packs;
+    cartCountSr.textContent = ', ' + packs + (packs===1?' pack':' packs');
+    if (!state.cart.length){
+      receiptLines.innerHTML = '<p class="r-empty">Nothing in here but air.<br>Very crunchy air.</p>';
+    } else {
+      var html = '';
+      state.cart.forEach(function(l, idx){
+        var f = FLAVORS[l.flavor], p = PRICE[l.plan];
+        html += '<div class="r-line">'
+          + '<span class="r-name">' + f.title.toUpperCase() + ' 6-PK ×' + l.qty
+          + '<span class="r-plan">' + (l.plan==='sub' ? 'SUB & SAVE 15% · $4.24/BAG' : 'ONE-TIME · $4.99/BAG') + '</span></span>'
+          + '<span class="r-amt">' + fmt(p.unit*l.qty)
+          + '<button class="r-void" type="button" data-void="'+idx+'" aria-label="Remove '+f.title+' from cart">VOID</button></span>'
+          + '</div>';
+      });
+      receiptLines.innerHTML = html;
+    }
+    var sub = cartSubtotal();
+    receiptSubtotal.textContent = fmt(sub);
+    if (!state.cart.length){ receiptShip.textContent = 'Free US shipping over $40'; }
+    else if (sub >= FREE_SHIP){ receiptShip.textContent = '★ Free US shipping unlocked'; }
+    else { receiptShip.textContent = 'Add ' + fmt(FREE_SHIP - sub) + ' more for free US shipping'; }
+  }
+
+  receiptLines.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-void]');
+    if(!btn) return;
+    state.cart.splice(Number(btn.getAttribute('data-void')), 1);
+    renderReceipt();
+    toast('Line voided.');
+  });
+
+  var lastFocus = null;
+  function openReceipt(){
+    lastFocus = document.activeElement;
+    receipt.classList.add('open');
+    receipt.setAttribute('aria-hidden','false');
+    receiptBackdrop.classList.add('show');
+    receiptClose.focus();
+  }
+  function closeReceipt(){
+    receipt.classList.remove('open');
+    receipt.setAttribute('aria-hidden','true');
+    receiptBackdrop.classList.remove('show');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  cartBtn.addEventListener('click', openReceipt);
+  receiptClose.addEventListener('click', closeReceipt);
+  receiptBackdrop.addEventListener('click', closeReceipt);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && receipt.classList.contains('open')) closeReceipt();
+  });
+  /* keep Tab inside the open receipt dialog */
+  receipt.addEventListener('keydown', function(e){
+    if (e.key !== 'Tab' || !receipt.classList.contains('open')) return;
+    var focusables = receipt.querySelectorAll('button');
+    if (!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+  $('checkoutBtn').addEventListener('click', function(){
+    toast('Design mockup — checkout is not wired up.');
+  });
+  $('clearCartBtn').addEventListener('click', function(){
+    state.cart = []; renderReceipt(); toast('Receipt voided. Fresh start.');
+  });
+
+  function addToCart(sourceBtn){
+    var existing = state.cart.find(function(l){ return l.flavor===state.flavor && l.plan===state.plan; });
+    if (existing) existing.qty = Math.min(99, existing.qty + state.qty);
+    else state.cart.push({ flavor:state.flavor, plan:state.plan, qty:state.qty });
+    renderReceipt();
+    var f = FLAVORS[state.flavor];
+    var r = sourceBtn.getBoundingClientRect();
+    spawnParticles(r.left + r.width/2, r.top + r.height/2, f.pieces.concat(['#FAF1DF','#FFB81C']), 16, 'burst');
+    toast('★ Stuck to your cart — ' + f.title.toUpperCase());
+    openReceipt();
+  }
+  atcBtn.addEventListener('click', function(){ addToCart(atcBtn); });
+  ctaAtc.addEventListener('click', function(){ addToCart(ctaAtc); });
+
+  /* ---------- FAQ flip cards ---------- */
+  document.querySelectorAll('.faq-card').forEach(function(card){
+    var front = card.querySelector('.faq-front');
+    var back = card.querySelector('.faq-back');
+    var unflip = card.querySelector('.faq-unflip');
+    front.addEventListener('click', function(){
+      var open = card.classList.toggle('open');
+      front.setAttribute('aria-expanded', String(open));
+      if (open){
+        /* back face is visibility:hidden until mid-flip; focus after it lands */
+        setTimeout(function(){ if (card.classList.contains('open')) back.focus(); }, reduced() ? 30 : 300);
+      }
+    });
+    unflip.addEventListener('click', function(){
+      card.classList.remove('open');
+      front.setAttribute('aria-expanded','false');
+      front.focus();
+    });
+  });
+
+  /* ---------- annotations ---------- */
+  var pill = $('mockupPill');
+  pill.addEventListener('click', function(){
+    var on = document.body.classList.toggle('annos-on');
+    pill.setAttribute('aria-pressed', String(on));
+    if (!on){
+      document.querySelectorAll('.anno-card').forEach(function(c){ c.hidden = true; });
+      document.querySelectorAll('.anno-dot').forEach(function(d){ d.setAttribute('aria-expanded','false'); });
+    }
+  });
+  document.querySelectorAll('.anno').forEach(function(anno){
+    var dot = anno.querySelector('.anno-dot');
+    var card = anno.querySelector('.anno-card');
+    dot.addEventListener('click', function(){
+      var willOpen = card.hidden;
+      document.querySelectorAll('.anno-card').forEach(function(c){ c.hidden = true; });
+      document.querySelectorAll('.anno-dot').forEach(function(d){ d.setAttribute('aria-expanded','false'); });
+      card.hidden = !willOpen;
+      dot.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  /* ---------- email form ---------- */
+  $('emailForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = $('emailInput').value.trim();
+    if (!v || v.indexOf('@') < 1){ toast('That email looks sour — in the wrong way.'); return; }
+    $('emailInput').value = '';
+    toast("Subscrib'd. Watch your inbox.");
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduced()){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin:'0px 0px -8% 0px', threshold:.08 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- init ---------- */
+  updateBuyUI(false);
+  renderReceipt();
+})();
+</script>
+</body>
+</html>

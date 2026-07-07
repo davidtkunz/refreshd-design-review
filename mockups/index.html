@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REFRESH'D — Mockup Gallery</title>
+<meta name="description" content="Six product-page directions for REFRESH'D Sour Freeze-Dried Fruit — compare live previews and open each mockup full size.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Inter';src:url('./assets/inter_n4.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('./assets/inter_n5.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('./assets/inter_n7.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --cream:#FAF1DF;
+  --navy:#00358E;
+  --accent:#E40046;
+  --aqua:#59CBE8;
+  --ink:#0B2461;
+  --paper:#FFFBF2;
+  --rule:rgba(0,53,142,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ---------- Hero ---------- */
+.hero{
+  border-bottom:3px solid var(--navy);
+  padding:clamp(2.5rem,7vw,5rem) clamp(1.25rem,5vw,4rem) clamp(2rem,5vw,3.5rem);
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(60rem 24rem at 110% -20%,rgba(89,203,232,.28),transparent 65%),
+    radial-gradient(46rem 20rem at -15% 115%,rgba(228,0,70,.10),transparent 60%),
+    var(--cream);
+}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:.55em;
+  font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.1rem;
+}
+.hero .eyebrow::before,.hero .eyebrow::after{content:"";width:2.2em;height:2px;background:currentColor}
+h1{
+  font-weight:700;
+  font-size:clamp(2.4rem,8vw,5.6rem);
+  line-height:.98;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  max-width:16ch;
+}
+h1 .ghost{color:transparent;-webkit-text-stroke:2px var(--navy)}
+@supports not (-webkit-text-stroke:2px black){h1 .ghost{color:var(--aqua)}}
+h1 .pop{color:var(--accent)}
+.hero p.lede{
+  max-width:56ch;margin-top:1.2rem;
+  font-size:clamp(.98rem,1.6vw,1.12rem);color:var(--ink);
+}
+.hero .facts{
+  display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1.5rem;
+  font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+.hero .facts span::before{content:"●";color:var(--aqua);margin-right:.55em;font-size:.7em;vertical-align:.12em}
+
+/* ---------- Legend ---------- */
+.legend{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;
+  padding:.9rem clamp(1.25rem,5vw,4rem);
+  border-bottom:1px solid var(--rule);
+  font-size:.78rem;font-weight:500;color:var(--ink);
+  background:var(--paper);
+}
+.legend strong{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+
+/* ---------- Tags ---------- */
+.tag{
+  display:inline-block;padding:.28em .7em;border-radius:999px;
+  font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  border:2px solid var(--navy);white-space:nowrap;
+}
+.tag-launch{background:var(--aqua);color:var(--navy)}
+.tag-concept{background:var(--accent);color:var(--cream);border-color:var(--accent)}
+.tag-art{background:var(--navy);color:var(--cream)}
+
+/* ---------- Grid ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(23rem,100%),1fr));
+  gap:clamp(1.25rem,3vw,2.25rem);
+  padding:clamp(1.5rem,4vw,3rem) clamp(1.25rem,5vw,4rem);
+  max-width:96rem;margin:0 auto;
+}
+
+/* ---------- Card ---------- */
+.card{
+  background:var(--paper);
+  border:2px solid var(--navy);
+  border-radius:14px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:6px 6px 0 rgba(0,53,142,.14);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.card:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 rgba(0,53,142,.18)}
+
+/* preview */
+.preview-link{display:block;text-decoration:none;border-bottom:2px solid var(--navy)}
+.preview{
+  position:relative;aspect-ratio:16/10;overflow:hidden;
+  --s:.28;
+}
+.preview iframe{
+  position:absolute;top:0;left:0;
+  width:1280px;height:800px;border:0;
+  transform:scale(var(--s));transform-origin:0 0;
+  pointer-events:none;
+  opacity:0;transition:opacity .6s ease;
+  background:transparent;
+}
+.preview.is-loaded iframe{opacity:1}
+.fallback{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.3rem;
+  text-align:center;padding:1rem;
+}
+.fallback b{font-size:2rem;font-weight:700;letter-spacing:.06em}
+.fallback i{font-style:normal;font-size:.8rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.fb-v1 .fallback{background:linear-gradient(135deg,var(--cream),#d9f2fa);color:var(--navy)}
+.fb-v2 .fallback{background:linear-gradient(135deg,var(--accent),#ff5c8a);color:var(--cream)}
+.fb-v3 .fallback{background:repeating-linear-gradient(0deg,var(--paper) 0 22px,rgba(0,53,142,.07) 22px 23px);color:var(--navy)}
+.fb-v4 .fallback{background:linear-gradient(135deg,var(--aqua),#a5e4f4);color:var(--navy)}
+.fb-v5 .fallback{background:linear-gradient(180deg,#001a4d,var(--navy));color:var(--cream)}
+.fb-v6 .fallback{background:linear-gradient(160deg,#050b1e,#0a1a45);color:var(--aqua)}
+.preview .hint{
+  position:absolute;right:.6rem;bottom:.6rem;z-index:2;
+  font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  background:rgba(250,241,223,.92);color:var(--navy);
+  border:1px solid var(--navy);border-radius:999px;padding:.25em .7em;
+  opacity:0;transition:opacity .18s ease;
+}
+.preview-link:hover .hint,.preview-link:focus-visible .hint{opacity:1}
+
+/* body */
+.card-body{display:flex;flex-direction:column;gap:.7rem;padding:1.1rem 1.2rem 1.25rem;flex:1}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.num{
+  font-size:.74rem;font-weight:700;letter-spacing:.2em;color:var(--accent);
+}
+.card h2{font-size:1.28rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.card h2 small{
+  display:block;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink);opacity:.75;margin-top:.25rem;
+}
+.card p{font-size:.9rem;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin-top:.1rem}
+.chips li{
+  font-size:.7rem;font-weight:500;letter-spacing:.02em;
+  border:1px solid var(--rule);border-radius:999px;
+  padding:.3em .75em;background:var(--cream);color:var(--navy);
+}
+.open{
+  margin-top:auto;align-self:flex-start;
+  display:inline-flex;align-items:center;gap:.5em;
+  font-weight:700;font-size:.95rem;text-decoration:none;
+  color:var(--cream);background:var(--navy);
+  border:2px solid var(--navy);border-radius:10px;
+  padding:.6em 1.1em;
+  transition:background .15s ease,color .15s ease;
+}
+.open .arrow{transition:transform .15s ease}
+.open:hover,.open:focus-visible{background:var(--accent);border-color:var(--accent)}
+.open:hover .arrow{transform:translateX(4px)}
+
+/* ---------- Folder notes ---------- */
+.notes{
+  border-top:3px solid var(--navy);
+  background:var(--paper);
+  padding:clamp(1.75rem,4vw,3rem) clamp(1.25rem,5vw,4rem) clamp(2rem,4vw,3rem);
+}
+.notes-inner{max-width:96rem;margin:0 auto}
+.notes h2{
+  font-size:.82rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.1rem;
+}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1rem}
+.note{
+  border:1px solid var(--rule);border-radius:12px;background:var(--cream);
+  padding:1rem 1.1rem;font-size:.86rem;color:var(--ink);
+}
+.note code{
+  font-family:ui-monospace,Consolas,'Courier New',monospace;
+  font-size:.82em;background:rgba(89,203,232,.25);border-radius:4px;padding:.1em .4em;
+}
+.note a{color:var(--navy);font-weight:700;text-decoration-color:var(--aqua);text-decoration-thickness:2px;text-underline-offset:3px}
+.note h3{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.35rem}
+
+footer{
+  padding:1.4rem clamp(1.25rem,5vw,4rem);
+  font-size:.74rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;
+  border-top:1px solid var(--rule);
+}
+footer b{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">Refresh'd · Mockup Gallery</p>
+  <h1>Six ways to <span class="ghost">sell</span> <span class="pop">sour</span></h1>
+  <p class="lede">One product — <strong>Sour Freeze-Dried Fruit, 6&nbsp;Pack</strong> — six directions for the page that sells it.
+  Each tile below is a live, scaled-down embed of the actual mockup file. Open any of them full size to click around; they're fully self-contained and run straight from this folder.</p>
+  <div class="facts">
+    <span>6 mockups</span><span>1 product</span><span>0 external requests</span><span>Audited 2026-07-05</span>
+  </div>
+</header>
+
+<div class="legend" role="note">
+  <strong>Feasibility key</strong>
+  <span class="tag tag-launch">Launch-ready</span> buildable in Shopify Horizon today
+  <span class="tag tag-concept">Concept</span> heavier interaction — cherry-pick ideas
+  <span class="tag tag-art">Art direction</span> visual direction studies
+</div>
+
+<main class="grid">
+
+  <article class="card">
+    <a class="preview-link" href="./product-page-v1.html" target="_blank" rel="noopener" aria-label="Open mockup V1, Polished and launch-ready, full size in a new tab">
+      <div class="preview fb-v1">
+        <div class="fallback" aria-hidden="true"><b>V1</b><i>Polished &amp; Launch-Ready</i></div>
+        <iframe src="./product-page-v1.html" loading="lazy" title="Preview of mockup V1" tabindex="-1" aria-hidden="true"></iframe>
+        <span class="hint" aria-hidden="true">Click to open</span>
+      </div>
+    </a>
+    <div class="card-body">
+      <div class="card-top"><span class="num">01</span><span class="tag tag-launch">Launch-ready</span></div>
+      <h2>Polished &amp; Launch-Ready<small>The achievable target</small></h2>
+      <p>The current page, tightened — every change maps to a Horizon theme setting, Custom CSS, or a small Custom Liquid block. Nothing needs an app or a rebuild.</p>
+      <ul class="chips">
+        <li>Horizon-native</li><li>Refined buy box</li><li>Custom CSS layer</li><li>Ships today</li>
+      </ul>
+      <a class="open" href="./product-page-v1.html" target="_blank" rel="noopener">Open mockup <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="preview-link" href="./product-page-v2.html" target="_blank" rel="noopener" aria-label="Open mockup V2, Bold sour energy, full size in a new tab">
+      <div class="preview fb-v2">
+        <div class="fallback" aria-hidden="true"><b>V2</b><i>Bold Sour Energy</i></div>
+        <iframe src="./product-page-v2.html" loading="lazy" title="Preview of mockup V2" tabindex="-1" aria-hidden="true"></iframe>
+        <span class="hint" aria-hidden="true">Click to open</span>
+      </div>
+    </a>
+    <div class="card-body">
+      <div class="card-top"><span class="num">02</span><span class="tag tag-concept">Concept</span></div>
+      <h2>Bold Sour Energy<small>Flavor-reactive playground</small></h2>
+      <p>The page reacts to the flavor you pick — an animated flavor-reactive background, a bag that tilts in 3D, a pucker meter, and confetti when you add to cart.</p>
+      <ul class="chips">
+        <li>Flavor-reactive background</li><li>3D tilt bag</li><li>Pucker meter</li><li>Confetti ATC</li>
+      </ul>
+      <a class="open" href="./product-page-v2.html" target="_blank" rel="noopener">Open mockup <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="preview-link" href="./product-page-v3-editorial.html" target="_blank" rel="noopener" aria-label="Open mockup V3, Fruit Paper art-editorial magazine, full size in a new tab">
+      <div class="preview fb-v3">
+        <div class="fallback" aria-hidden="true"><b>V3</b><i>Fruit Paper</i></div>
+        <iframe src="./product-page-v3-editorial.html" loading="lazy" title="Preview of mockup V3" tabindex="-1" aria-hidden="true"></iframe>
+        <span class="hint" aria-hidden="true">Click to open</span>
+      </div>
+    </a>
+    <div class="card-body">
+      <div class="card-top"><span class="num">03</span><span class="tag tag-art">Art direction</span></div>
+      <h2>Fruit Paper<small>Art-editorial magazine</small></h2>
+      <p>The product page shot as Issue Nº1 of a food magazine — solid-and-outline masthead, drop-cap lede, dotted-leader contents, and FIG. captions with a CSS barcode.</p>
+      <ul class="chips">
+        <li>Magazine masthead</li><li>Drop-cap lede</li><li>Dotted-leader TOC</li><li>CSS barcode</li>
+      </ul>
+      <a class="open" href="./product-page-v3-editorial.html" target="_blank" rel="noopener">Open mockup <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="preview-link" href="./product-page-v4-brutalist.html" target="_blank" rel="noopener" aria-label="Open mockup V4, Sticker Shock neo-brutalist candy shop, full size in a new tab">
+      <div class="preview fb-v4">
+        <div class="fallback" aria-hidden="true"><b>V4</b><i>Sticker Shock</i></div>
+        <iframe src="./product-page-v4-brutalist.html" loading="lazy" title="Preview of mockup V4" tabindex="-1" aria-hidden="true"></iframe>
+        <span class="hint" aria-hidden="true">Click to open</span>
+      </div>
+    </a>
+    <div class="card-body">
+      <div class="card-top"><span class="num">04</span><span class="tag tag-art">Art direction</span></div>
+      <h2>Sticker Shock<small>Neo-brutalist candy shop</small></h2>
+      <p>Hard borders and loud type — a sticker logotype, halftone hero buy box, a live cart count, and a badge marquee shouting REAL FRUIT / REAL SOUR on loop.</p>
+      <ul class="chips">
+        <li>Badge marquee</li><li>Halftone hero</li><li>Sticker logotype</li><li>Live cart count</li>
+      </ul>
+      <a class="open" href="./product-page-v4-brutalist.html" target="_blank" rel="noopener">Open mockup <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="preview-link" href="./product-page-v5-scrollstory.html" target="_blank" rel="noopener" aria-label="Open mockup V5, Sour Cinema scroll-driven story, full size in a new tab">
+      <div class="preview fb-v5">
+        <div class="fallback" aria-hidden="true"><b>V5</b><i>Sour Cinema</i></div>
+        <iframe src="./product-page-v5-scrollstory.html" loading="lazy" title="Preview of mockup V5" tabindex="-1" aria-hidden="true"></iframe>
+        <span class="hint" aria-hidden="true">Click to open</span>
+      </div>
+    </a>
+    <div class="card-body">
+      <div class="card-top"><span class="num">05</span><span class="tag tag-art">Art direction</span></div>
+      <h2>Sour Cinema<small>Scroll-driven story</small></h2>
+      <p>A scroll-scrubbed short film — pinned, letterboxed scenes assemble &ldquo;REAL FRUIT. REAL SOUR.&rdquo; word by word as you scroll. Best experienced full size.</p>
+      <ul class="chips">
+        <li>Pinned scenes</li><li>Scroll-scrubbed motion</li><li>Letterboxed titles</li><li>Annotation toggles</li>
+      </ul>
+      <a class="open" href="./product-page-v5-scrollstory.html" target="_blank" rel="noopener">Open mockup <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="preview-link" href="./product-page-v6-midnight.html" target="_blank" rel="noopener" aria-label="Open mockup V6, Midnight Sour dark neon luxe, full size in a new tab">
+      <div class="preview fb-v6">
+        <div class="fallback" aria-hidden="true"><b>V6</b><i>Midnight Sour</i></div>
+        <iframe src="./product-page-v6-midnight.html" loading="lazy" title="Preview of mockup V6" tabindex="-1" aria-hidden="true"></iframe>
+        <span class="hint" aria-hidden="true">Click to open</span>
+      </div>
+    </a>
+    <div class="card-body">
+      <div class="card-top"><span class="num">06</span><span class="tag tag-art">Art direction</span></div>
+      <h2>Midnight Sour<small>Dark neon luxe</small></h2>
+      <p>The 6-pack staged as DROP 001 of a limited release — glass fixed header, neon logotype, outline-ghost headline, and the bag floating over a glowing pedestal.</p>
+      <ul class="chips">
+        <li>Glass header</li><li>Neon logotype</li><li>Glowing pedestal</li><li>Drop framing</li>
+      </ul>
+      <a class="open" href="./product-page-v6-midnight.html" target="_blank" rel="noopener">Open mockup <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </article>
+
+</main>
+
+<section class="notes" aria-labelledby="notes-h">
+  <div class="notes-inner">
+    <h2 id="notes-h">Also in this project folder</h2>
+    <div class="notes-grid">
+      <div class="note">
+        <h3><a href="../SUGGESTED-FIXES.md">SUGGESTED-FIXES.md</a></h3>
+        The master fix list for the <em>live</em> Horizon page — critical-before-launch items (placeholder accordions, duplicated heading, missing ingredients &amp; return policy) with the exact Shopify surface and effort for each fix.
+      </div>
+      <div class="note">
+        <h3><a href="../copy/">copy/</a></h3>
+        Final copy drafts, ready to paste: the three accordion bodies — <code>ingredients-nutrition.md</code> (incl. nutrition template), <code>how-its-made.md</code>, and <code>shipping-returns.md</code> (incl. full policy-page version).
+      </div>
+      <div class="note">
+        <h3><a href="../shopify/">shopify/</a></h3>
+        Ready-to-paste theme snippets: <code>custom-css.css</code> (background/accent layer), <code>comparison-table-block.liquid</code> (self-contained Custom Liquid table), and <code>IMPLEMENTATION-NOTES.md</code> (which file goes where, in what order).
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><b>REFRESH'D</b> · Sour Freeze-Dried Fruit · Small-batch, Utah-made</span>
+  <span>Self-contained gallery · no network required</span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var previews = document.querySelectorAll('.preview');
+  var BASE = 1280;
+
+  function setScale(el, w) {
+    el.style.setProperty('--s', (w / BASE).toFixed(5));
+  }
+
+  if (typeof ResizeObserver === 'function') {
+    var ro = new ResizeObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        setScale(entries[i].target, entries[i].contentRect.width);
+      }
+    });
+    previews.forEach(function (p) { ro.observe(p); });
+  } else {
+    var sizeAll = function () {
+      previews.forEach(function (p) { setScale(p, p.getBoundingClientRect().width); });
+    };
+    sizeAll();
+    window.addEventListener('resize', sizeAll);
+  }
+
+  previews.forEach(function (p) {
+    var frame = p.querySelector('iframe');
+    if (!frame) { return; }
+    frame.addEventListener('load', function () {
+      // Reveal the frame; until then (or if loading never completes) the
+      // brand-colored fallback panel underneath stays visible.
+      p.classList.add('is-loaded');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
